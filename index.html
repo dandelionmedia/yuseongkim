@@ -368,7 +368,7 @@ h3{text-wrap:balance}
   <div class="wrap">
     <p class="eb">Books</p>
     <h2>저서 · 공저</h2>
-    <p class="lead">미디어·교육·생성형 AI를 다룬 책들입니다. 2026년 6월에는 청소년 AI 교육 도서 단독 출판 계약(북오션)을 맺었습니다. 표지를 누르면 공식 소개 페이지의 저서 안내로 이동합니다.</p>
+    <p class="lead">미디어·교육·생성형 AI를 다룬 책들입니다. 2026년 6월에는 청소년 AI 교육 도서 단독 출판 계약(북오션)을 맺었습니다. 표지를 누르면 각 책의 도서 정보 페이지가 새 창으로 열립니다.</p>
     <div class="bk" id="bkList"></div>
   </div>
 </section>
@@ -1204,12 +1204,12 @@ const WEEK=[
 const UPCOMING='다가오는 일정 · 12.20 토요AI스터디 「클로드코드 제대로 시작하기」 · 12.27~31 실행독서챌린지 1월 회비 결제 · 12.21 포항 파랑뜰 시민대학 「AI로 만드는 인생 프로필 사진」 · 12.22 경상국립대 젠스파크 3시간 강의 · 12.28~29 남양주 평내초 방송부';
 const LIC=['평생교육사 2급','챗GPT 인공지능지도사 1급','생성형AI교육지도사','AI리터러시지도사','디지털튜터 1급','e러닝지도사 2급','SNS마케터 1급','미디어교육지도사 1급','1인미디어콘텐츠창작자 1급','출판지도사','인터넷정보검색사 2급','자기주도학습지도사 2급','방과후지도사 1급','스크래치코딩지도사 1급','독서지도사 1급','GTQ 1급','스피치지도사 1급','청소년심리상담사 1급'];
 const BOOKS=[
-  {t:'AI 영상제작의 기초부터 실전까지',y:'2026',c:'img/book6.jpg',f:1},
-  {t:'생성형 AI 활용 업무혁신',y:'2026',c:'img/book4.jpg'},
-  {t:'AI 활용 선거전략 Ⅱ',y:'2026',c:'img/book5.jpg'},
-  {t:'나만의 가치로 세상을 바꾸는 강사들',y:'2025',c:'img/book2.jpg'},
-  {t:'인생 2막이 더 빛나는 그들의 이야기',y:'2025',c:'img/book3.jpg'},
-  {t:'나이해방일지',y:'2024',c:'img/book1.jpg'}
+  {t:'AI 영상제작의 기초부터 실전까지',u:'https://www.epage.co.kr/',y:'2026',c:'img/book6.jpg',f:1},
+  {t:'생성형 AI 활용 업무혁신',u:'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000012536200',y:'2026',c:'img/book4.jpg'},
+  {t:'AI 활용 선거전략 Ⅱ',u:'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000012488395',y:'2026',c:'img/book5.jpg'},
+  {t:'나만의 가치로 세상을 바꾸는 강사들',u:'https://product.kyobobook.co.kr/detail/S000216270427',y:'2025',c:'img/book2.jpg'},
+  {t:'인생 2막이 더 빛나는 그들의 이야기',u:'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000011522265',y:'2025',c:'img/book3.jpg'},
+  {t:'나이해방일지',u:'https://product.kyobobook.co.kr/detail/S000212429818',y:'2024',c:'img/book1.jpg'}
 ];
 const PROGRAMS=[
   {n:'AI 활용 특강',who:'기관 · 학교 · 기업',time:'2~3시간',d:'ChatGPT·Gemini·Claude 등 생성형 AI의 원리와 업무·수업 활용법.\n참석자 모두 자기 과제에 바로 써 보는 실습 특강입니다.'},
@@ -1290,7 +1290,7 @@ $('recent').innerHTML=RECENT.map((r,i)=>`<li><time>${esc(r.d)}</time><div><span 
 $('week').innerHTML=WEEK.map(w=>`<li><time>${esc(w.d)}</time><div>${esc(w.x)}</div></li>`).join('');
 $('upcoming').textContent=UPCOMING;
 $('lic').innerHTML=LIC.map(x=>`<span>${esc(x)}</span>`).join('');
-$('bkList').innerHTML=BOOKS.map(b=>`<a class="rv${b.f?' feat':''}" href="https://www.yussamclass.com/32#yac-books" target="_blank" rel="noopener"><div class="cov">${b.c?`<img src="${esc(b.c)}" alt="${esc(b.t)} 표지" loading="lazy">`:'<div class="ph">[이미지: 책 표지]</div>'}</div><b>「${esc(b.t)}」</b><small>${esc(b.y)}${b.f?' · 단독 저서':''}</small></a>`).join('');
+$('bkList').innerHTML=BOOKS.map(b=>`<a class="rv${b.f?' feat':''}" href="${esc(b.u||'https://www.yussamclass.com/32#yac-books')}" target="_blank" rel="noopener" aria-label="「${esc(b.t)}」 도서 정보 새 창으로 보기"><div class="cov">${b.c?`<img src="${esc(b.c)}" alt="${esc(b.t)} 표지" loading="lazy">`:'<div class="ph">[이미지: 책 표지]</div>'}</div><b>「${esc(b.t)}」</b><small>${esc(b.y)}${b.f?' · 단독 저서':''}</small></a>`).join('');
 $('pgList').innerHTML=PROGRAMS.map((p,i)=>`<article class="card pc rv"><span class="no">${i+1}</span><h3>${esc(p.n)}</h3><dl><dt>대상</dt><dd>${esc(p.who)}</dd><dt>시간</dt><dd>${esc(p.time)}</dd></dl><p>${esc(p.d).replace(/\n/g,'<br>')}</p><a class="btn by mail" href="#">이 과정 문의하기</a></article>`).join('');
 $('fields').innerHTML=FIELDS.map((f,i)=>`<li class="rv"><b><span>${String(i+1).padStart(2,'0')}</span>${esc(f[0])}</b><p>${esc(f[1])}</p>${f[2].split(',').map(t=>`<em>${esc(t)}</em>`).join('')}</li>`).join('');
 $('caseList').innerHTML=CASES.map(c=>`<div class="card rv"><h3>${esc(c.g)}<span>${esc(c.e)}</span></h3><div class="chips">${c.l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
