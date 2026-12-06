@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"#kim-yuseong","name":"김유성","alternateName":["친절한유성쌤","유성쌤","김유성PD"],"jobTitle":"AI콘텐츠마케팅연구소 유쌤클래스 소장(대표강사)","description":"AI Content Marketing Educator · Author · Brand Strategist. 방송·미디어 현장 실무 25년 이상, 2017년부터 학교·도서관·대학·공공기관·기업 대상 AI·콘텐츠 교육.","image":"https://dandelionmedia.github.io/yuseongkim/img/profile.jpg","email":"mailto:kyseong3@naver.com","telephone":["+82-10-2781-9669","+82-507-1311-9669"],"address":{"@type":"PostalAddress","streetAddress":"광교중앙로 338, 광교우미뉴브 A동 511호","addressRegion":"경기도","addressLocality":"용인시 수지구","addressCountry":"KR"},"areaServed":"대한민국","url":"https://dandelionmedia.github.io/yuseongkim/","mainEntityOfPage":"https://www.yussamclass.com/32",
-"sameAs":["https://www.yussamclass.com/","https://www.yussamclass.com/32","https://aicm.kr","https://www.youtube.com/c/kyseong3","https://blog.naver.com/mindlemedia","https://www.instagram.com/yussamclass","https://www.facebook.com/dandelionmedia1004","https://litt.ly/yuseongkim","https://www.threads.com/@yussamclass","https://yussamclass.tistory.com/","https://dandelionmedia.github.io/aitool/"],
+"sameAs":["https://www.yussamclass.com/","https://www.yussamclass.com/32","https://www.youtube.com/c/kyseong3","https://blog.naver.com/mindlemedia","https://www.instagram.com/yussamclass","https://www.facebook.com/dandelionmedia1004","https://litt.ly/yuseongkim","https://www.threads.com/@yussamclass","https://yussamclass.tistory.com/","https://dandelionmedia.github.io/aitool/"],
 "worksFor":[{"@type":"Organization","name":"AI콘텐츠마케팅연구소 유쌤클래스","alternateName":"YUSSAM CLASS","url":"https://www.yussamclass.com/","logo":"https://dandelionmedia.github.io/yuseongkim/img/logo.png"},{"@type":"Organization","name":"민들레미디어","foundingDate":"2017-05"},{"@type":"Organization","name":"출판사 작가의 창"}],
 "alumniOf":[{"@type":"CollegeOrUniversity","name":"경희대학교 언론정보대학원"},{"@type":"CollegeOrUniversity","name":"한국방송통신대학교"},{"@type":"CollegeOrUniversity","name":"전주대학교"}],
 "hasCredential":["평생교육사 2급","AI리터러시지도사","생성형AI교육지도사","미디어교육지도사 1급","SNS마케터 1급"],
@@ -322,7 +322,7 @@ h3{text-wrap:balance}
       </a>
       <a class="card rv" href="#channels">
         <h3><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>채널 <small>Channels</small></h3>
-        <ul><li>yussamclass.com · aicm.kr</li><li>유튜브 · 네이버 블로그 · 쓰레드</li><li>인스타그램 · 페이스북 · 티스토리</li><li>오픈톡방 · 디지털 명함</li></ul>
+        <ul><li>yussamclass.com</li><li>유튜브 · 네이버 블로그 · 쓰레드</li><li>인스타그램 · 페이스북 · 티스토리</li><li>오픈톡방 · 디지털 명함</li></ul>
         <span class="more">채널 바로가기 →</span>
       </a>
     </div>
@@ -894,7 +894,7 @@ h3{text-wrap:balance}
       <img class="flogo" src="img/logo-white.png" alt="YUSSAM CLASS · AI콘텐츠마케팅연구소 유쌤클래스" width="900" height="148" loading="lazy">
       <p><b>AI콘텐츠마케팅연구소 유쌤클래스</b> · 소장 김유성</p>
       <p>이메일 <a href="mailto:kyseong3@naver.com">kyseong3@naver.com</a> · 전화 <a href="tel:01027819669">010-2781-9669</a> · 대표 <a href="tel:050713119669">0507-1311-9669</a></p>
-      <p><a href="https://www.yussamclass.com/" target="_blank" rel="noopener">yussamclass.com</a> · <a href="https://aicm.kr" target="_blank" rel="noopener">aicm.kr</a></p>
+      <p><a href="https://www.yussamclass.com/" target="_blank" rel="noopener">yussamclass.com</a></p>
     </div>
     <div>
       <p><b>민들레미디어</b> · 대표 김유성 · 사업자등록번호 691-02-00760</p>
@@ -1617,6 +1617,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')chat.classList.remov
   let done=false;try{await navigator.clipboard.writeText(t);done=true}catch(e){try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();done=document.execCommand('copy');ta.remove()}catch(_){}}
   ok.textContent=done?'복사했습니다. 공문·홍보물에 붙여 쓰세요.':'복사가 막혀 있어요. 소개문을 길게 눌러 직접 복사해 주세요.';ok.classList.add('on');setTimeout(()=>ok.classList.remove('on'),3500)});}
 
+/* 문의서 공통 메일 전송 (FormSubmit) */
+async function sendMail(to,data){data._url=location.href.split('#')[0];
+ const ctl=typeof AbortController!=='undefined'?new AbortController():null;const t=ctl&&setTimeout(()=>ctl.abort(),20000);
+ try{const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',mode:'cors',referrerPolicy:'no-referrer-when-downgrade',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&String(j.success)!=='false')return{ok:true,msg:j.message||''};
+  return{ok:false,act:/activat/i.test(j.message||''),msg:j.message||('HTTP '+r.status)};
+ }catch(e){return{ok:false,net:true,msg:String(e&&e.name||e)}}finally{if(t)clearTimeout(t)}}
 /* 강의 문의서: 이메일 전송 (GitHub Pages 등 외부 전송이 되는 곳) → 안 되면 메일 앱 열기 */
 {const f=document.getElementById('qform'),msg=document.getElementById('qmsg'),btn=document.getElementById('qsend'),TO='kyseong3@naver.com';
  const show=(cls,html)=>{msg.className='qmsg on '+cls;msg.innerHTML=html};
@@ -1632,13 +1640,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')chat.classList.remov
   const body=fields.map(n=>n+': '+(val(n)||'-')).join('\n');
   btn.disabled=true;btn.textContent='보내는 중…';show('wait','문의서를 보내고 있어요.');
   try{const data={_subject:subject,_template:'table',_replyto:val('이메일'),_captcha:'false'};fields.forEach(n=>data[n]=val(n)||'-');
-   const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-   const j=await r.json().catch(()=>({}));
-   if(!r.ok||String(j.success)==='false')throw new Error('send');
+   const res=await sendMail(TO,data);if(!res.ok)throw res;
    f.reset();show('ok','<b>문의가 접수되었습니다.</b> 김유성 소장이 확인한 뒤 적어 주신 연락처로 회신드립니다.');
   }catch(err){
    const href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-   show('err','지금 보고 계신 미리보기 화면은 보안상 외부로 바로 전송할 수 없어요. 공개 홈페이지에서는 버튼 한 번으로 바로 전달됩니다. 급하시면 아래 버튼을 이용해 주세요.<br><a class="btn bn" id="qmail">메일 앱으로 보내기</a><button class="btn bo" type="button" id="qcopy">내용 복사</button><br><small>메일 주소: '+TO+'</small>');
+   show('err','<b>자동 전송이 잠시 원활하지 않아요.</b> 입력하신 내용은 그대로 있어요. 아래 「메일 앱으로 보내기」를 누르면 내용이 채워진 메일이 열리고, 「내용 복사」로 복사해 보내셔도 됩니다.<br><a class="btn bn" id="qmail">메일 앱으로 보내기</a><button class="btn bo" type="button" id="qcopy">내용 복사</button><br><small>메일 주소: '+TO+'</small>');
    document.getElementById('qmail').href=href;
    document.getElementById('qcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('받는 사람: '+TO+'\n제목: '+subject+'\n\n'+body);document.getElementById('qcopy').textContent='복사했어요'}catch(_){document.getElementById('qcopy').textContent='복사가 막혀 있어요'}});
   }finally{btn.disabled=false;btn.textContent='문의 보내기'}
@@ -1671,11 +1677,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')chat.classList.remov
   const body=rows.map(([k,v])=>k+': '+(v||'-')).join('\n');
   btn.disabled=true;btn.textContent='보내는 중…';show('wait','제작 문의서를 보내고 있어요.');
   try{const data={_subject:subject,_template:'table',_replyto:val('이메일'),_captcha:'false'};rows.forEach(([k,v])=>data[k]=v||'-');
-   const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error('send');
+   const res=await sendMail(TO,data);if(!res.ok)throw res;
    fp.reset();sync();show('ok','<b>제작 문의가 접수되었습니다.</b> 김유성 소장이 확인한 뒤 적어 주신 연락처로 견적과 진행 방법을 안내드립니다.');
   }catch(err){const href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-   show('err','지금 보고 계신 미리보기 화면은 보안상 외부로 바로 전송할 수 없어요. 공개 홈페이지에서는 버튼 한 번으로 바로 전달됩니다. 급하시면 아래 버튼을 이용해 주세요.<br><a class="btn bn" id="pmail">메일 앱으로 보내기</a><button class="btn bo" type="button" id="pcopy">내용 복사</button><br><small>메일 주소: '+TO+'</small>');
+   show('err','<b>자동 전송이 잠시 원활하지 않아요.</b> 입력하신 내용은 그대로 있어요. 아래 「메일 앱으로 보내기」를 누르면 내용이 채워진 메일이 열리고, 「내용 복사」로 복사해 보내셔도 됩니다.<br><a class="btn bn" id="pmail">메일 앱으로 보내기</a><button class="btn bo" type="button" id="pcopy">내용 복사</button><br><small>메일 주소: '+TO+'</small>');
    document.getElementById('pmail').href=href;
    document.getElementById('pcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('받는 사람: '+TO+'\n제목: '+subject+'\n\n'+body);document.getElementById('pcopy').textContent='복사했어요'}catch(_){document.getElementById('pcopy').textContent='복사가 막혀 있어요'}});
   }finally{btn.disabled=false;btn.textContent='제작 문의 보내기'}});}
