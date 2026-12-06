@@ -530,7 +530,8 @@ h3{text-wrap:balance}
     <div style="text-align:center;margin-top:24px"><button class="btn bo" type="button" id="galMore">현장 기록 더 보기</button></div>
 
     <h3 class="sub3" id="records">연도별 교육 기록</h3>
-    <p style="margin:0;color:var(--sub)">온라인에 공개된 강의를 중심으로 정리한 기록이에요. 기관 이름이나 주제로 찾아보세요. 예: 보건교사, 북튜브, 유치원</p>
+    <div class="recNote"><b>2017년부터 진행한 250건 이상의 강의</b> 가운데 <b>주요 강의 <span class="recMain">197</span>건</b>을 골라 연도별로 정리했습니다.</div>
+    <p style="margin:0;color:var(--sub)">기관 이름이나 주제로 찾아보세요. 예: 보건교사, 북튜브, 유치원</p>
     <div class="rec">
       <div class="rtool" id="ytabs" role="group" aria-label="연도 선택"></div>
       <ul class="rl" id="rl"></ul>
@@ -758,7 +759,7 @@ h3{text-wrap:balance}
   <div class="wrap">
     <p class="eb">FAQ</p>
     <h2>자주 묻는 질문</h2>
-    <p class="lead">강의를 요청하기 전에 많이 물어보시는 내용입니다.</p>
+    <p class="lead">강의·제작·스터디를 요청하기 전에 많이 물어보시는 내용입니다. 아래 번호를 누르면 더 많은 질문을 볼 수 있어요.</p>
     <div class="fq" id="fqList"></div>
   </div>
 </section>
@@ -1432,6 +1433,17 @@ html{scrollbar-color:#C7CDD9 transparent}
 @media(max-width:560px){.chat{max-height:calc(100dvh - 88px)}.m{max-width:92%}}
 .chat .qs{flex-wrap:wrap;overflow:visible;padding:10px 10px 4px}.chat .qs button{min-height:32px;padding:0 11px;font-size:12.5px}
 .chat .ql{flex-wrap:wrap;overflow-x:hidden;overflow-y:auto;max-height:86px;padding:4px 10px 8px}.chat .ql button{max-width:100%;white-space:normal;text-align:left;min-height:34px;padding:6px 11px}
+.recNote{margin:6px 0 10px;padding:14px 18px;border-radius:14px;background:linear-gradient(180deg,#FFFBEF,#FFF6DC);border:1px solid rgba(194,154,62,.35);color:#3A3220;font-size:15px;line-height:1.7}.recNote b{color:#0C1830}
+.fqp{max-width:860px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px}
+.fqp button{font:inherit;min-width:44px;height:44px;padding:0 10px;border-radius:12px;border:1px solid rgba(12,24,48,.14);background:#fff;color:#0C1830;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 1px 2px rgba(12,24,48,.05);transition:background .2s,border-color .2s,transform .2s}
+.fqp button:hover:not([disabled]){border-color:var(--gold);transform:translateY(-1px)}
+.fqp button[aria-current]{background:linear-gradient(150deg,#2E4380,#0F1E3D);color:#FFD866;border-color:#0F1E3D;box-shadow:0 8px 18px -10px rgba(15,30,61,.8)}
+.fqp button[disabled]{opacity:.35;cursor:default}
+.fqp .fpa{font-size:20px}
+.fqp .fqc{margin-left:auto;font-size:13.5px;color:var(--sub);font-weight:600}
+.fq .fqn{flex:none;font-size:13px;font-weight:800;color:var(--goldT);margin-right:10px;font-family:inherit;letter-spacing:0}
+.fq summary{justify-content:flex-start}.fq summary::after{margin-left:auto}
+@media(max-width:560px){.fqp{gap:6px}.fqp button{min-width:40px;height:40px}.fqp .fqc{width:100%;margin:6px 0 0;text-align:center}}
 </style>
 <script>
 {
@@ -1517,7 +1529,28 @@ const FAQ=[
   ['어떤 대상까지 가르치나요?','유치원 교사, 초중고 학생, 대학생·교수, 교원·사서, 공무원·공공기관, 군 장병, 기업 신입사원, 소상공인, 시니어까지 2017년부터 250건 이상의 교육 기록이 있습니다.'],
   ['유쌤토요AI스터디는 누구나 참여할 수 있나요?','네. 매주 토요일 20:00~22:00 온라인 라이브로 월 4회 진행하며 초보자도 참여할 수 있습니다. 유튜브 라이브 무료 시청으로 먼저 체험해 보고, 준회원(라이브·VOD·자료실)이나 정회원(월 100,000원)으로 함께할 수 있습니다.'],
   ['실행독서챌린지는 어떻게 하나요?','2023년 7월부터 이어 온 독서 커뮤니티입니다. 매달 읽고 싶은 책 한 권을 골라 4주 목표를 세우고, 매일 “읽기완료!” 댓글로 인증합니다. 회비는 월 10,000원(도서 별도)이고, 시작 전월 마지막 5일 동안 결제합니다.'],
-  ['강의 신청은 어떻게 하나요?','kyseong3@naver.com으로 기관명·일정·대상·인원·주제를 보내 주시거나 010-2781-9669 / 0507-1311-9669로 연락 주세요. 공식 강의 신청 페이지에서도 접수합니다. 기관 맞춤 강의계획서를 보내드립니다.']
+  ['강의 신청은 어떻게 하나요?','kyseong3@naver.com으로 기관명·일정·대상·인원·주제를 보내 주시거나 010-2781-9669 / 0507-1311-9669로 연락 주세요. 공식 강의 신청 페이지에서도 접수합니다. 기관 맞춤 강의계획서를 보내드립니다.'],
+  ['강사료는 어떻게 정해지나요?', '기관의 강사료 기준이나 교육 시간·차시·이동 거리에 따라 협의합니다. 강의 문의서에서 「총 교육 예산」과 「시간당 강사료」를 선택해 주시면 예산에 맞춘 구성을 함께 제안드립니다.'],
+  ['온라인(ZOOM)으로도 강의할 수 있나요?', '네. ZOOM 실시간 온라인 강의가 가능하며, 화면 공유와 실습 안내를 함께 진행합니다. 온·오프라인 동시 진행도 협의할 수 있습니다.'],
+  ['코딩을 몰라도 바이브코딩 수업을 들을 수 있나요?', '네. 바이브코딩은 말로 설명해 웹앱과 게임을 만드는 수업이라 코딩 경험이 없어도 수업 시간 안에 결과물을 완성합니다. 초등학생은 직접 개발한 「바이브코딩 미션센터」로 실습합니다.'],
+  ['AI 영상제작 수업에서는 무엇을 만드나요?', '스마트폰 촬영, AI 이미지·음성, CapCut 편집으로 영상 한 편을 완성합니다. 숏폼부터 유튜브 채널 운영까지 이어지며, 단독 저서 「AI 영상제작의 기초부터 실전까지」와 연계할 수 있습니다.'],
+  ['SEO·AEO·GEO 수업은 어떤 내용인가요?', '네이버·구글 검색(SEO), 답변형 검색(AEO), ChatGPT 같은 AI 검색(GEO)에 내 콘텐츠가 노출되도록 홈페이지·블로그·SNS 채널을 설계하고 글을 직접 써 보는 수업입니다.'],
+  ['교사·교원 대상 연수도 하나요?', '네. 교원 대상 생성형 AI 수업콘텐츠 제작, 대학 전임교원 연수, 유치원 교사 연수 등을 진행해 왔습니다. 수업에 바로 쓰는 자료를 만들어 가는 실습 중심으로 구성합니다.'],
+  ['시니어·어르신 대상 수업도 가능한가요?', '네. 시니어반 유튜브 크리에이터 과정, 성인 대상 AI 활용 교육 등을 진행해 왔습니다. 스마트폰 중심으로 천천히, 따라 하기 쉽게 안내합니다.'],
+  ['AI리터러시지도사 강사양성과정은 어떻게 진행되나요?', '8차시 과정으로 AI리터러시 이론, 수업 설계, 프롬프트와 교육자료 제작을 배우고 마지막 차시에 강의 시연과 자격증 수여까지 진행합니다. 평생학습관 등에서 운영해 왔습니다.'],
+  ['한 번에 몇 명까지 교육할 수 있나요?', '소규모 실습반부터 강당 특강까지 가능합니다. 실습이 많은 수업은 인원과 장비에 맞춰 진행 방식을 조정하니, 문의서에 대상과 인원을 적어 주세요.'],
+  ['교육 후 결과물이나 자료를 받을 수 있나요?', '실습 80% 수업이라 수업 중에 각자 만든 글·이미지·영상·웹앱 등의 결과물이 남습니다. 필요한 실습 안내 자료는 대상에 맞춰 함께 안내드립니다.'],
+  ['강의계획서를 먼저 받아볼 수 있나요?', '네. 기관명·희망 일정·대상과 인원·희망 주제를 보내 주시면 기관에 맞춘 강의계획서로 회신드립니다.'],
+  ['저서와 연계한 특강도 되나요?', '네. 「AI 영상제작의 기초부터 실전까지」 등 저서 6권과 연계한 특강이 가능합니다. 도서관이나 기관에서 책 내용과 실습을 함께 구성해 드립니다.'],
+  ['홈페이지나 홍보영상 제작도 맡길 수 있나요?', '네. 민들레미디어에서 홈페이지 제작, 홍보영상 제작, 라이브 생중계, 온라인마케팅 대행을 합니다. 문의 영역의 「제작 문의서」 탭에서 필요한 항목을 골라 보내 주세요.'],
+  ['행사 라이브 생중계도 하나요?', '네. 세미나·강연·기념식 등 행사를 현장에서 촬영하고 유튜브, ZOOM 등으로 생중계합니다. 제작 문의서에서 행사 유형, 송출 플랫폼, 카메라 구성을 골라 주세요.'],
+  ['제작 비용은 얼마인가요?', '분야와 규모, 필요한 기능에 따라 달라 견적으로 안내드립니다. 제작 문의서에서 세부 항목과 총 제작 예산을 선택해 보내 주시면 견적과 진행 방법을 안내드립니다.'],
+  ['토요AI스터디 회비와 회원 종류는 어떻게 되나요?', '유튜브 라이브 무료 시청으로 먼저 체험할 수 있고, 준회원은 매주 라이브·VOD 다시보기·자료실·챌린지 게시판을, 정회원(월 100,000원)은 실시간 스터디와 실습, 적용 피드백까지 함께합니다.'],
+  ['토요AI스터디는 매주 꼭 참석해야 하나요?', '아닙니다. 매주 모든 시간에 참여하지 않아도 괜찮습니다. 놓친 회차는 VOD 다시보기와 스터디 자료실로 확인할 수 있습니다.'],
+  ['실행독서챌린지 다음 모집은 언제인가요?', '2027년 1월 모집은 12월 27일(일)~31일(목) 회비 결제 후, 1월 1일 읽기 계획과 이미지 3장을 올리고 4주간 매일 인증하는 방식으로 진행합니다.'],
+  ['무료로 볼 수 있는 자료가 있나요?', '「친절한유성쌤 추천 AI 도구 모음집 2026」, 초등학생용 「바이브코딩 미션센터」, 유튜브 무료 강의(그록 AI 영상, AI 캐릭터 영상 프롬프트 등)를 무료로 보실 수 있습니다.'],
+  ['문의하면 어떻게 연락받나요?', '문의서를 보내면 김유성 소장 이메일로 바로 전달되고, 소장이 직접 확인한 뒤 적어 주신 연락처로 회신드립니다. 「통화 상담 가능 시간」을 적어 주시면 그 시간에 맞춰 연락드립니다.'],
+  ['전화로 바로 문의할 수 있나요?', '네. 휴대전화 010-2781-9669, 대표전화 0507-1311-9669, 이메일 kyseong3@naver.com으로 연락 주세요.']
 ];
 const QA=[
   {q:'강의 주제가 궁금해요',a:'9개 분야를 강의합니다.\n· 생성형 AI 활용 · AI 리터러시\n· AI 콘텐츠 기획·제작\n· 영상 제작 · 숏폼 · 유튜브\n· 온라인마케팅 · SEO·AEO·GEO\n· AI 강사양성 · 교원 역량강화\n· 소상공인·중소기업 콘텐츠마케팅\n· 홈페이지·브랜드 콘텐츠\n· 기관 맞춤형 AI 교육\n· 청소년 미디어교육 · 디지털 리터러시\n최근에는 바이브코딩 실습 요청이 많습니다. 모든 수업은 실습 80%입니다.'},
@@ -1554,7 +1587,13 @@ setGal(GALLERY_FALLBACK);
 $('galMore').addEventListener('click',()=>{galShown+=8;drawGal()});
 fetch('data/gallery.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.items&&d.items.length)setGal(d)}).catch(()=>{});
 $('prList').innerHTML=PRESS.map(p=>{const m=p[1].match(/^\[([^\]]+)\]\s*(.*)$/);return `<li><a href="${esc(p[2])}" target="_blank" rel="noopener"><time>${esc(p[0].replace(/-/g,'.'))}</time><b>${m?`<em>${esc(m[1])}</em> `:''}${esc(m?m[2]:p[1])}</b></a></li>`}).join('');
-$('fqList').innerHTML=FAQ.map((f,i)=>`<details${i===0?' open':''}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+{const FP=7,pages=Math.ceil(FAQ.length/FP);let fp=0;const box=$('fqList');
+ box.insertAdjacentHTML('afterend','<nav class="fqp" id="fqPager" aria-label="자주 묻는 질문 페이지"></nav>');const pg=$('fqPager');
+ const draw=(first)=>{box.innerHTML=FAQ.slice(fp*FP,fp*FP+FP).map((f,i)=>`<details${i===0?' open':''}><summary><span class="fqn">Q${fp*FP+i+1}</span>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+  pg.innerHTML=`<button type="button" class="fpa" data-p="${fp-1}" ${fp===0?'disabled':''} aria-label="이전 페이지">‹</button>`+Array.from({length:pages},(_,i)=>`<button type="button" data-p="${i}" ${i===fp?'aria-current="page"':''}>${i+1}</button>`).join('')+`<button type="button" class="fpa" data-p="${fp+1}" ${fp===pages-1?'disabled':''} aria-label="다음 페이지">›</button><span class="fqc">총 ${FAQ.length}개 질문 · ${fp+1}/${pages}</span>`;
+  if(!first){const t=$('faq').getBoundingClientRect().top;if(t<0)$('faq').scrollIntoView({behavior:'smooth'})}};
+ pg.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;fp=Math.max(0,Math.min(pages-1,+b.dataset.p));draw()});
+ draw(true);}
 $('chList').innerHTML=CHANNELS.map(c=>`<a class="card ch rv" href="${c.u?esc(c.u):'#channels'}"${c.u?' target="_blank" rel="noopener"':''} aria-label="${esc(c.n)}"><i class="ico3d" style="--g:linear-gradient(150deg,${c.g.join(',')});--sh:${c.g[c.g.length-1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c.k]||''}</svg></i><b>${esc(c.n)}</b><small>${esc(c.s)}</small></a>`).join('');
 for(const a of document.querySelectorAll('a.mail'))a.href=mailHref;
 
@@ -1563,8 +1602,8 @@ RECORDS['2026']=EXTRA_2026.concat(RECORDS['2026']||[]);
 const years=Object.keys(RECORDS).sort((a,b)=>b-a);
 const all=years.flatMap(y=>RECORDS[y].map(r=>({y,n:r[0],t:r[1]})));
 
-let yr='all',shown=12;
-$('ytabs').innerHTML=`<button class="yr" type="button" data-y="all" aria-pressed="true">전체<small>${all.length}</small></button>`+years.map(y=>`<button class="yr" type="button" data-y="${y}" aria-pressed="false">${y}<small>${RECORDS[y].length}</small></button>`).join('')+'<input class="rq" id="rq" type="search" placeholder="기관·주제 검색" aria-label="교육 기록 검색">';
+document.querySelectorAll('.recMain').forEach(e=>e.textContent=all.length);let yr='all',shown=12;
+$('ytabs').innerHTML=`<button class="yr" type="button" data-y="all" aria-pressed="true">주요 강의<small>${all.length}</small></button>`+years.map(y=>`<button class="yr" type="button" data-y="${y}" aria-pressed="false">${y}<small>${RECORDS[y].length}</small></button>`).join('')+'<input class="rq" id="rq" type="search" placeholder="기관·주제 검색" aria-label="교육 기록 검색">';
 const drawRec=()=>{const q=$('rq').value.trim().toLowerCase();const f=all.filter(r=>(yr==='all'||r.y===yr)&&(!q||(r.n+' '+r.t).toLowerCase().includes(q)));
   $('rl').innerHTML=f.slice(0,shown).map(r=>`<li><time>${r.y}</time><div><b>${esc(r.n)}</b><span>${esc(r.t)}</span></div></li>`).join('')||'<li class="empty">찾는 기록이 없습니다. 다른 낱말로 검색해 보세요.</li>';
   $('rmore').style.display=f.length>shown?'':'none';$('rmore').textContent=`더 보기 (${f.length-shown}건 남음)`};
