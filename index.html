@@ -16,10 +16,12 @@
 <meta property="og:image" content="https://dandelionmedia.github.io/yuseongkim/img/profile.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"#kim-yuseong","name":"김유성","alternateName":["친절한유성쌤","유성쌤","김유성PD"],"jobTitle":"AI콘텐츠마케팅연구소 유쌤클래스 소장(대표강사)","description":"AI Content Marketing Educator · Author · Brand Strategist. 방송·미디어 현장 실무 25년 이상, 2017년부터 학교·도서관·대학·공공기관·기업 대상 AI·콘텐츠 교육.","image":"https://dandelionmedia.github.io/yuseongkim/img/profile.jpg","email":"mailto:kyseong3@naver.com","telephone":["+82-10-2781-9669","+82-507-1311-9669"],"address":{"@type":"PostalAddress","streetAddress":"광교중앙로 338, 광교우미뉴브 A동 511호","addressRegion":"경기도","addressLocality":"용인시 수지구","addressCountry":"KR"},"areaServed":"대한민국","url":"https://dandelionmedia.github.io/yuseongkim/","mainEntityOfPage":"https://www.yussamclass.com/32",
@@ -79,7 +81,7 @@ h3{text-wrap:balance}
 </style>
 <header class="hd">
   <div class="wrap">
-    <a class="logo" href="#about" aria-label="유쌤클래스 처음으로"><img src="img/logo.png" alt="YUSSAM CLASS · AI콘텐츠마케팅연구소 유쌤클래스" width="900" height="148"></a>
+    <a class="logo" href="#about" aria-label="유쌤클래스 처음으로"><img src="img/logo.png" alt="YUSSAM CLASS · AI콘텐츠마케팅연구소 유쌤클래스" width="600" height="99"></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">소개</a><a href="#profile">프로필</a><a href="#career">경력</a><a href="#book">저서</a><a href="#programs">교육프로그램</a><a href="#cases">교육사례</a><a href="#press">언론</a><a href="#production">제작</a><a href="#study">스터디</a><a href="#faq">FAQ</a><a href="#channels">채널</a><a href="#contact">문의</a><a href="#" class="ai" data-ai>AI비서에게 묻기</a>
     </nav>
@@ -139,7 +141,7 @@ h3{text-wrap:balance}
     </div>
     <div class="pic rv">
       <svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#FFC93C" stroke-width="2" fill="none"><circle cx="100" cy="100" r="14" fill="#FFC93C"/><g id="sd"><line x1="100" y1="86" x2="100" y2="30"/><circle cx="100" cy="26" r="5"/></g><use href="#sd" transform="rotate(30 100 100)"/><use href="#sd" transform="rotate(60 100 100)"/><use href="#sd" transform="rotate(90 100 100)"/><use href="#sd" transform="rotate(120 100 100)"/><use href="#sd" transform="rotate(150 100 100)"/><use href="#sd" transform="rotate(180 100 100)"/><use href="#sd" transform="rotate(210 100 100)"/><use href="#sd" transform="rotate(240 100 100)"/><use href="#sd" transform="rotate(270 100 100)"/><use href="#sd" transform="rotate(300 100 100)"/><use href="#sd" transform="rotate(330 100 100)"/></g></svg>
-      <img src="img/profile.jpg" alt="김유성 소장 프로필 사진" width="900" height="900">
+      <img src="img/profile.jpg" alt="김유성 소장 프로필 사진" width="900" height="900" fetchpriority="high" decoding="async">
       <div class="badge"><b>25년+</b><span>방송·미디어 현장 실무</span></div>
     </div>
   </div>
@@ -853,7 +855,7 @@ h3{text-wrap:balance}
           <label class="full"><span>통화 상담 가능 시간</span><input name="통화상담가능시간" list="qtimes" autocomplete="off" placeholder="예) 평일 오후 2~5시"><datalist id="qtimes"><option value="평일 오전 (9시~12시)"><option value="평일 점심 (12시~13시)"><option value="평일 오후 (13시~18시)"><option value="평일 저녁 (18시 이후)"><option value="주말 · 공휴일"><option value="언제든 가능"><option value="통화보다 문자 · 메일 회신 희망"></datalist></label>
           <label><span>희망 일정</span><input name="희망일정" placeholder="예) 2027년 1월 중순, 2시간"></label>
           <label><span>교육 대상·인원</span><input name="대상인원" placeholder="예) 초등 5학년 25명"></label>
-          <label class="full"><span>교육 희망 주제</span><select name="교육희망주제"><option value="">선택해 주세요</option><optgroup label="AI 활용 · 업무혁신"><option>생성형 AI 활용 업무혁신 (ChatGPT·Gemini·Claude)</option><option>젠스파크 등 AI 에이전트 실무 활용</option><option>AI 글쓰기 · 보고서 · 기획서 작성</option><option>AI 리터러시 · AI 소양교육</option><option>교원 대상 AI 수업콘텐츠 제작</option></optgroup><optgroup label="AI 콘텐츠 제작"><option>AI 영상제작 기초부터 실전까지</option><option>스마트폰 영상 촬영 · 편집</option><option>AI 유튜브 크리에이터 (숏폼 포함)</option><option>AI 이미지 · 디자인 · 카드뉴스 제작</option><option>AI로 만드는 프로필 사진</option><option>방송부 · 학교 방송 영상제작</option></optgroup><optgroup label="AI 마케팅 · 퍼스널브랜딩"><option>SNS 퍼스널브랜딩</option><option>블로그 SEO · AEO · GEO 검색 최적화</option><option>인스타그램 · 쓰레드 · 페이스북 마케팅</option><option>소상공인 · 중소기업 AI 마케팅</option><option>공공기관 AI 홍보콘텐츠 제작</option><option>AI 활용 선거 홍보 전략</option></optgroup><optgroup label="코딩 · 진로 · 대상별"><option>바이브코딩 웹앱 · 게임 만들기</option><option>청소년 AI 진로교육 · AI 시대의 직업</option><option>초·중·고 AI 리터러시 교육</option><option>시니어 · 성인 AI 디지털 교육</option><option>장애인 · 평생학습 AI 디지털 교육</option></optgroup><optgroup label="과정 · 제작 상담"><option>AI리터러시지도사 강사양성과정</option><option>다차시 맞춤 커리큘럼 설계</option><option>홍보영상 · 홈페이지 제작 상담</option><option>기타 (내용에 적어 주세요)</option></optgroup></select></label>
+          <label class="full"><span>교육 희망 주제</span><select name="교육희망주제"><option value="">선택해 주세요</option><optgroup label="AI 활용 · 업무혁신"><option>생성형 AI 활용 업무혁신 (ChatGPT·Gemini·Claude)</option><option>젠스파크 등 AI 에이전트 실무 활용</option><option>AI 글쓰기 · 보고서 · 기획서 작성</option><option>AI 리터러시 · AI 소양교육</option><option>교원 대상 AI 수업콘텐츠 제작</option></optgroup><optgroup label="AI 콘텐츠 제작"><option>AI 영상제작 기초부터 실전까지</option><option>스마트폰 영상 촬영 · 편집</option><option>AI 유튜브 크리에이터 (숏폼 포함)</option><option>AI 이미지 · 디자인 · 카드뉴스 제작</option><option>AI로 만드는 프로필 사진</option><option>방송부 · 학교 방송 영상제작</option></optgroup><optgroup label="AI 마케팅 · 퍼스널브랜딩"><option>SNS 퍼스널브랜딩</option><option>블로그 SEO · AEO · GEO 검색 최적화</option><option>인스타그램 · 쓰레드 · 페이스북 마케팅</option><option>소상공인 · 중소기업 AI 마케팅</option><option>공공기관 AI 홍보콘텐츠 제작</option><option>AI 활용 선거 홍보 전략</option></optgroup><optgroup label="코딩 · 진로 · 대상별"><option>바이브코딩 웹앱 · 게임 만들기</option><option>청소년 AI 진로교육 · AI 시대의 직업</option><option>초·중·고 AI 리터러시 교육</option><option>시니어 · 성인 AI 디지털 교육</option><option>장애인 · 평생학습 AI 디지털 교육</option></optgroup><optgroup label="출판 · 책쓰기 (작가의 창)"><option>전자책 출판 (1인 1전자책 만들기)</option><option>종이책 출판 · 출간 기획</option><option>AI 활용 책쓰기 · 원고 집필</option><option>표지 디자인 · 출판 등록 실무</option><option>전자책 강사양성과정</option><option>종이책 강사양성과정</option></optgroup><optgroup label="과정 · 제작 상담"><option>AI리터러시지도사 강사양성과정</option><option>다차시 맞춤 커리큘럼 설계</option><option>홍보영상 · 홈페이지 제작 상담</option><option>기타 (내용에 적어 주세요)</option></optgroup></select></label>
           <label><span>총 교육 예산</span><select name="교육예산"><option value="">선택해 주세요</option><option>기관 강사료 기준에 따름</option><option>50만 원 미만</option><option>50만~100만 원</option><option>100만~200만 원</option><option>200만~500만 원</option><option>500만 원 이상</option><option>아직 미정 · 협의 희망</option></select></label>
           <label><span>시간당 강사료</span><select name="시간당강사료"><option value="">선택해 주세요</option><option>기관 강사료 기준에 따름</option><option>시간당 10만 원 미만</option><option>시간당 10만~20만 원</option><option>시간당 20만~30만 원</option><option>시간당 30만~50만 원</option><option>시간당 50만 원 이상</option><option>아직 미정 · 협의 희망</option></select></label>
           <label class="full"><span>문의 내용</span><textarea name="문의내용" placeholder="교육 장소(또는 온라인), 시간, 차시 수, 원하는 결과물, 예산 세부 사항 등을 자유롭게 적어 주세요."></textarea></label>
@@ -896,7 +898,7 @@ h3{text-wrap:balance}
 <footer class="ft">
   <div class="wrap">
     <div>
-      <img class="flogo" src="img/logo-white.png" alt="YUSSAM CLASS · AI콘텐츠마케팅연구소 유쌤클래스" width="900" height="148" loading="lazy">
+      <img class="flogo" src="img/logo-white.png" alt="YUSSAM CLASS · AI콘텐츠마케팅연구소 유쌤클래스" width="600" height="99" loading="lazy" decoding="async">
       <p><b>AI콘텐츠마케팅연구소 유쌤클래스</b> · 소장 김유성</p>
       <p>이메일 <a href="mailto:kyseong3@naver.com">kyseong3@naver.com</a> · 전화 <a href="tel:01027819669">010-2781-9669</a> · 대표 <a href="tel:050713119669">0507-1311-9669</a></p>
       <p><a href="https://www.yussamclass.com/" target="_blank" rel="noopener">yussamclass.com</a></p>
@@ -1483,6 +1485,17 @@ html{scrollbar-color:#C7CDD9 transparent}
 .fab{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px)!important;right:18px!important}
 .chat{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 132px)!important;max-height:min(680px,calc(100dvh - 160px))!important}
 @media(max-width:560px){.totop{right:14px;width:50px;height:50px}.fab{right:14px!important;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 62px)!important}.chat{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 122px)!important;max-height:calc(100dvh - 140px)!important}}
+
+/* 성능·부드러운 스크롤 */
+html{-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overscroll-behavior-y:none}
+img{max-width:100%;height:auto}
+#overview,#why,#career,#book,#programs,#press,#production,#study,#community,#faq,#channels{content-visibility:auto;contain-intrinsic-size:auto 1200px}
+@media (max-width:900px){.hd{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important}.chat,.mnav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media (hover:none){.card:hover,.credL a:hover,.btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+button,a,label,summary{touch-action:manipulation}
+.fwrap{scroll-margin-top:calc(var(--hdh,76px) + 14px)}@media(max-width:900px){.fwrap{scroll-margin-top:132px}}
 </style>
 <script>
 {
@@ -1609,15 +1622,16 @@ $('recent').innerHTML=RECENT.map((r,i)=>`<li><time>${esc(r.d)}</time><div><span 
 $('week').innerHTML=WEEK.map(w=>`<li><time>${esc(w.d)}</time><div>${esc(w.x)}</div></li>`).join('');
 $('upcoming').textContent=UPCOMING;
 $('lic').innerHTML=LIC.map(x=>`<span>${esc(x)}</span>`).join('');
-$('bkList').innerHTML=BOOKS.map(b=>`<a class="rv${b.f?' feat':''}" href="${esc(b.u||'https://www.yussamclass.com/32#yac-books')}" target="_blank" rel="noopener" aria-label="「${esc(b.t)}」 도서 정보 새 창으로 보기"><div class="cov">${b.c?`<img src="${esc(b.c)}" alt="${esc(b.t)} 표지" loading="lazy">`:'<div class="ph">[이미지: 책 표지]</div>'}</div><b>「${esc(b.t)}」</b><small>${esc(b.y)}${b.f?' · 단독 저서':''}</small></a>`).join('');
-$('pgList').innerHTML=PROGRAMS.map((p,i)=>`<article class="card pc rv"><span class="no">${i+1}</span><h3>${esc(p.n)}</h3><dl><dt>대상</dt><dd>${esc(p.who)}</dd><dt>시간</dt><dd>${esc(p.time)}</dd></dl><p>${esc(p.d).replace(/\n/g,'<br>')}</p><a class="btn by mail" href="#">이 과정 문의하기</a></article>`).join('');
+$('bkList').innerHTML=BOOKS.map(b=>`<a class="rv${b.f?' feat':''}" href="${esc(b.u||'https://www.yussamclass.com/32#yac-books')}" target="_blank" rel="noopener" aria-label="「${esc(b.t)}」 도서 정보 새 창으로 보기"><div class="cov">${b.c?`<img src="${esc(b.c)}" alt="${esc(b.t)} 표지" loading="lazy" decoding="async">`:'<div class="ph">[이미지: 책 표지]</div>'}</div><b>「${esc(b.t)}」</b><small>${esc(b.y)}${b.f?' · 단독 저서':''}</small></a>`).join('');
+const PTOPIC=['생성형 AI 활용 업무혁신 (ChatGPT·Gemini·Claude)','AI 영상제작 기초부터 실전까지','SNS 퍼스널브랜딩','바이브코딩 웹앱 · 게임 만들기','AI리터러시지도사 강사양성과정','홍보영상 · 홈페이지 제작 상담'];
+$('pgList').innerHTML=PROGRAMS.map((p,i)=>`<article class="card pc rv"><span class="no">${i+1}</span><h3>${esc(p.n)}</h3><dl><dt>대상</dt><dd>${esc(p.who)}</dd><dt>시간</dt><dd>${esc(p.time)}</dd></dl><p>${esc(p.d).replace(/\n/g,'<br>')}</p><a class="btn by" href="#contact" data-topic="${esc(PTOPIC[i]||'')}">이 과정 문의하기</a></article>`).join('');
 $('fields').innerHTML=FIELDS.map((f,i)=>`<li class="rv"><b><span>${String(i+1).padStart(2,'0')}</span>${esc(f[0])}</b><p>${esc(f[1])}</p>${f[2].split(',').map(t=>`<em>${esc(t)}</em>`).join('')}</li>`).join('');
 $('caseList').innerHTML=CASES.map(c=>`<div class="card rv"><h3>${esc(c.g)}<span>${esc(c.e)}</span></h3><div class="chips">${c.l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
 const galCls=c=>c.includes('학교')?'sch':c.includes('공공')?'pub':'biz';
 let GAL=[],galShown=8;
 const fmtD=d=>d?d.replace(/-/g,'.'):'';
 const drawGal=()=>{const g=$('gal');g.innerHTML=GAL.slice(0,galShown).map((it,i)=>{const t=it.title||'',head=t.split(/[|｜]/)[0].trim(),sub=t.includes('|')||t.includes('｜')?t.split(/[|｜]/).slice(1).join(' ').trim():'';
-  const card=`<div class="gcv ${galCls(it.cat||'')}"><em>${esc((it.cat||'').replace(' 교육',''))}</em><b>${esc(head)}</b>${sub?`<i>${esc(sub)}</i>`:''}<span>YUSSAM CLASS</span></div>`;const src=it.img||it.thumb||'';const cover=card+(src?`<img class="gimg" src="${esc(src)}" data-t="${esc(it.img&&it.thumb?it.thumb:'')}" alt="${esc(t)}" loading="lazy">`:'');
+  const card=`<div class="gcv ${galCls(it.cat||'')}"><em>${esc((it.cat||'').replace(' 교육',''))}</em><b>${esc(head)}</b>${sub?`<i>${esc(sub)}</i>`:''}<span>YUSSAM CLASS</span></div>`;const src=it.img||it.thumb||'';const cover=card+(src?`<img class="gimg" src="${esc(src)}" data-t="${esc(it.img&&it.thumb?it.thumb:'')}" alt="${esc(t)}" loading="lazy" decoding="async">`:'');
   return `<a class="${i<4?'':'rv on'}" href="${esc(it.url)}" target="_blank" rel="noopener"><div class="im">${cover}${i<3&&it.date?'<s class="gnew">NEW</s>':''}</div><small>${esc(it.cat||'')}${it.date?' · '+fmtD(it.date):''}</small><span>${esc(t)}</span></a>`}).join('');
   for(const im of g.querySelectorAll('img.gimg'))im.addEventListener('error',()=>{const t=im.dataset.t;if(t){im.dataset.t='';im.src=t}else im.remove()});
   $('galMore').style.display=GAL.length>galShown?'':'none';$('galMore').textContent=`현장 기록 더 보기 (${GAL.length-galShown})`};
@@ -1880,6 +1894,16 @@ const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"']/g,c=>(
     if(el.type==='checkbox'||el.type==='radio'){const on=Array.isArray(v)&&v.includes(el.value);if(on!==el.checked){el.checked=on;if(el.closest('.pcat'))el.dispatchEvent(new Event('change',{bubbles:true}))}}else el.value=v}}}catch(_){}
   new MutationObserver(()=>{if(/\bok\b/.test(m.className)){try{ls.removeItem(key)}catch(_){}}}).observe(m,{attributes:true,attributeFilter:['class']});};
  keep('qform','qmsg','yu_q_draft');keep('pform','pmsg','yu_p_draft');}
+
+/* 「이 과정 문의하기」 → 강의 문의서로 이동 + 주제 미리 선택 */
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-topic]');if(!a)return;e.preventDefault();
+ const tq=document.getElementById('tabQ');if(tq)tq.click();
+ const sel=document.querySelector('#qform select[name="교육희망주제"]');if(sel&&a.dataset.topic){sel.value=a.dataset.topic;sel.dispatchEvent(new Event('change',{bubbles:true}))}
+ const r=matchMedia('(prefers-reduced-motion: reduce)').matches;const f=document.querySelector('.fwrap')||document.getElementById('contact');
+ f.scrollIntoView({behavior:r?'auto':'smooth',block:'start'});
+ const fix=()=>{const hd=document.querySelector('.hd'),hb=hd?hd.getBoundingClientRect().bottom:0,t=f.getBoundingClientRect().top;if(t<hb-4||t>hb+60)f.scrollIntoView({behavior:'auto',block:'start'})};setTimeout(fix,900);setTimeout(fix,1500);
+ setTimeout(()=>{const i=document.querySelector('#qform input[name="기관명"]');if(i)i.focus({preventScroll:true})},r?0:700);
+ if(history.replaceState)history.replaceState(null,'','#contact');});
 </script>
 </body>
 </html>
