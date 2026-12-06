@@ -1915,6 +1915,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-topic]');
 /* 교육 희망 주제 선택 개수 표시 */
 {const f=document.getElementById('qform'),c=document.getElementById('qtc');const up=()=>{const n=f.querySelectorAll('input[name="교육희망주제"]:checked').length;c.hidden=!n;c.textContent=n+'개 선택'};
  f.addEventListener('change',e=>{if(e.target.name==='교육희망주제')up()});f.addEventListener('reset',()=>setTimeout(up,0));setTimeout(up,50);}
+
+/* 소스 보기 억제: 오른쪽 클릭 메뉴·소스 보기 단축키 막기 (입력칸은 허용) */
+{const ok=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable]');
+ document.addEventListener('contextmenu',e=>{if(!ok(e.target))e.preventDefault()});
+ document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
+  if(k==='f12'||(c&&k==='u')||(c&&e.shiftKey&&['i','j','c'].includes(k))||(e.metaKey&&e.altKey&&['i','j','c','u'].includes(k))){e.preventDefault();e.stopPropagation()}},true);
+ document.addEventListener('dragstart',e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()});}
 </script>
 </body>
 </html>
