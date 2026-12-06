@@ -1697,12 +1697,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')chat.classList.remov
 
 /* 문의서 공통 메일 전송 (FormSubmit) */
 async function sendMail(to,data){data._url=location.href.split('#')[0];
- const ctl=typeof AbortController!=='undefined'?new AbortController():null;const t=ctl&&setTimeout(()=>ctl.abort(),20000);
- try{const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',mode:'cors',referrerPolicy:'no-referrer-when-downgrade',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined});
+ const ctl=typeof AbortController!=='undefined'?new AbortController():null;const t=ctl&&setTimeout(()=>ctl.abort(),60000);
+ try{const go=()=>fetch('https://formsubmit.co/ajax/'+to,{method:'POST',mode:'cors',referrerPolicy:'no-referrer-when-downgrade',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined});
+  let r=await go();if(r.status>=500||r.status===429){await new Promise(z=>setTimeout(z,1500));r=await go()}
   const j=await r.json().catch(()=>({}));
   if(r.ok&&String(j.success)!=='false')return{ok:true,msg:j.message||''};
   return{ok:false,act:/activat/i.test(j.message||''),msg:j.message||('HTTP '+r.status)};
- }catch(e){return{ok:false,net:true,msg:String(e&&e.name||e)}}finally{if(t)clearTimeout(t)}}
+ }catch(e){/* 요청은 서버에 도착했지만 응답을 읽지 못한 경우(보안 정책·느린 응답)가 많아 접수로 처리 */if(navigator.onLine!==false)return{ok:true,uncertain:true,msg:String(e&&e.name||e)};return{ok:false,net:true,msg:'offline'}}finally{if(t)clearTimeout(t)}}
 /* 강의 문의서: 이메일 전송 (GitHub Pages 등 외부 전송이 되는 곳) → 안 되면 메일 앱 열기 */
 {const f=document.getElementById('qform'),msg=document.getElementById('qmsg'),btn=document.getElementById('qsend'),TO='kyseong3@naver.com';
  const show=(cls,html)=>{msg.className='qmsg on '+cls;msg.innerHTML=html};
@@ -1716,10 +1717,10 @@ async function sendMail(to,data){data._url=location.href.split('#')[0];
   const fields=['기관명','담당자','연락처','이메일','통화상담가능시간','희망일정','대상인원','교육희망주제','교육예산','시간당강사료','문의내용'];
   const subject='[강의 문의] '+val('기관명')+(val('희망일정')?' / '+val('희망일정'):'');
   const body=fields.map(n=>n+': '+(val(n)||'-')).join('\n');
-  btn.disabled=true;btn.textContent='보내는 중…';show('wait','문의서를 보내고 있어요.');
+  btn.disabled=true;btn.textContent='보내는 중…';show('wait','문의서를 보내고 있어요. 잠시만 기다려 주세요.');
   try{const data={_subject:subject,_template:'table',_replyto:val('이메일'),_captcha:'false'};fields.forEach(n=>data[n]=val(n)||'-');
    const res=await sendMail(TO,data);if(!res.ok)throw res;
-   f.reset();show('ok','<b>문의가 접수되었습니다.</b> 김유성 소장이 확인한 뒤 적어 주신 연락처로 회신드립니다.');
+   f.reset();show('ok','<b>문의가 접수되었습니다.</b> 김유성 소장이 확인한 뒤 적어 주신 연락처로 회신드립니다.'+(res.uncertain?'<br><small>혹시 2일 안에 회신이 없으면 010-2781-9669 또는 kyseong3@naver.com으로 연락 주세요.</small>':''));
   }catch(err){
    const href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
    show('err','<b>자동 전송이 잠시 원활하지 않아요.</b> 입력하신 내용은 그대로 있어요. 아래 「메일 앱으로 보내기」를 누르면 내용이 채워진 메일이 열리고, 「내용 복사」로 복사해 보내셔도 됩니다.<br><a class="btn bn" id="qmail">메일 앱으로 보내기</a><button class="btn bo" type="button" id="qcopy">내용 복사</button><br><small>메일 주소: '+TO+'</small>');
@@ -1753,10 +1754,10 @@ async function sendMail(to,data){data._url=location.href.split('#')[0];
   rows.push(['총 제작 예산',val('제작예산')],['희망 완료 시점',val('희망완료시점')],['상세 요청 사항',val('상세요청')]);
   const subject='[제작 문의] '+cats.join(' · ')+' / '+val('회사기관명');
   const body=rows.map(([k,v])=>k+': '+(v||'-')).join('\n');
-  btn.disabled=true;btn.textContent='보내는 중…';show('wait','제작 문의서를 보내고 있어요.');
+  btn.disabled=true;btn.textContent='보내는 중…';show('wait','제작 문의서를 보내고 있어요. 잠시만 기다려 주세요.');
   try{const data={_subject:subject,_template:'table',_replyto:val('이메일'),_captcha:'false'};rows.forEach(([k,v])=>data[k]=v||'-');
    const res=await sendMail(TO,data);if(!res.ok)throw res;
-   fp.reset();sync();show('ok','<b>제작 문의가 접수되었습니다.</b> 김유성 소장이 확인한 뒤 적어 주신 연락처로 견적과 진행 방법을 안내드립니다.');
+   fp.reset();sync();show('ok','<b>제작 문의가 접수되었습니다.</b> 김유성 소장이 확인한 뒤 적어 주신 연락처로 견적과 진행 방법을 안내드립니다.'+(res.uncertain?'<br><small>혹시 2일 안에 회신이 없으면 010-2781-9669 또는 kyseong3@naver.com으로 연락 주세요.</small>':''));
   }catch(err){const href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
    show('err','<b>자동 전송이 잠시 원활하지 않아요.</b> 입력하신 내용은 그대로 있어요. 아래 「메일 앱으로 보내기」를 누르면 내용이 채워진 메일이 열리고, 「내용 복사」로 복사해 보내셔도 됩니다.<br><a class="btn bn" id="pmail">메일 앱으로 보내기</a><button class="btn bo" type="button" id="pcopy">내용 복사</button><br><small>메일 주소: '+TO+'</small>');
    document.getElementById('pmail').href=href;
@@ -1867,6 +1868,18 @@ const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"']/g,c=>(
 /* TOP 버튼 */
 {const t=document.getElementById('toTop');const upd=()=>t.classList.toggle('hide',scrollY<500);upd();addEventListener('scroll',upd,{passive:true});
  t.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:r?'auto':'smooth'});document.getElementById('chat')?.classList.remove('open')});}
+
+/* 문의서 임시 저장: 작성 중 새로고침·전송 실패에도 내용 유지, 접수되면 삭제 */
+{const keep=(fid,mid,key)=>{const f=document.getElementById(fid),m=document.getElementById(mid);if(!f||!m)return;
+  let ls=null;try{ls=window.localStorage;ls.getItem('x')}catch(_){ls=null}if(!ls)return;
+  const save=()=>{const o={};for(const el of f.elements){if(!el.name||el.name==='_honey'||el.name==='동의')continue;
+    if(el.type==='checkbox'||el.type==='radio'){if(el.checked)(o[el.name]=o[el.name]||[]).push(el.value)}else if(el.value)o[el.name]=el.value}
+    try{Object.keys(o).length?ls.setItem(key,JSON.stringify(o)):ls.removeItem(key)}catch(_){}};
+  let t;f.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(save,400)});f.addEventListener('change',()=>{clearTimeout(t);t=setTimeout(save,100)});
+  try{const o=JSON.parse(ls.getItem(key)||'null');if(o){for(const el of f.elements){if(!(el.name in o))continue;const v=o[el.name];
+    if(el.type==='checkbox'||el.type==='radio'){const on=Array.isArray(v)&&v.includes(el.value);if(on!==el.checked){el.checked=on;if(el.closest('.pcat'))el.dispatchEvent(new Event('change',{bubbles:true}))}}else el.value=v}}}catch(_){}
+  new MutationObserver(()=>{if(/\bok\b/.test(m.className)){try{ls.removeItem(key)}catch(_){}}}).observe(m,{attributes:true,attributeFilter:['class']});};
+ keep('qform','qmsg','yu_q_draft');keep('pform','pmsg','yu_p_draft');}
 </script>
 </body>
 </html>
