@@ -846,8 +846,9 @@ h3{text-wrap:balance}
           <label><span>이메일<i>*</i></span><input name="이메일" required type="email" autocomplete="email" placeholder="name@example.com"></label>
           <label><span>희망 일정</span><input name="희망일정" placeholder="예) 2027년 1월 중순, 2시간"></label>
           <label><span>교육 대상·인원</span><input name="대상인원" placeholder="예) 초등 5학년 25명"></label>
-          <label class="full"><span>희망 주제</span><select name="희망주제"><option value="">선택해 주세요</option><option>AI 활용 특강</option><option>AI 영상제작 실무</option><option>SNS 퍼스널브랜딩 & SEO·AEO·GEO</option><option>바이브코딩 실습</option><option>AI리터러시지도사 강사양성과정</option><option>홍보영상 · 홈페이지 제작 상담</option><option>기타 (내용에 적어 주세요)</option></select></label>
-          <label class="full"><span>문의 내용</span><textarea name="문의내용" placeholder="교육 장소(또는 온라인), 시간, 원하는 결과물 등을 자유롭게 적어 주세요."></textarea></label>
+          <label><span>희망 주제</span><select name="희망주제"><option value="">선택해 주세요</option><option>AI 활용 특강</option><option>AI 영상제작 실무</option><option>SNS 퍼스널브랜딩 & SEO·AEO·GEO</option><option>바이브코딩 실습</option><option>AI리터러시지도사 강사양성과정</option><option>홍보영상 · 홈페이지 제작 상담</option><option>기타 (내용에 적어 주세요)</option></select></label>
+          <label><span>교육 예산</span><select name="교육예산"><option value="">선택해 주세요</option><option>기관 강사료 기준에 따름</option><option>50만 원 미만</option><option>50만~100만 원</option><option>100만~200만 원</option><option>200만~500만 원</option><option>500만 원 이상</option><option>아직 미정 · 협의 희망</option></select></label>
+          <label class="full"><span>문의 내용</span><textarea name="문의내용" placeholder="교육 장소(또는 온라인), 시간, 차시 수, 원하는 결과물, 예산 세부 사항 등을 자유롭게 적어 주세요."></textarea></label>
           <label class="agree full"><input type="checkbox" name="동의" required><span><b>개인정보 수집·이용 동의 (필수)</b><br>수집 항목: 기관명, 담당자 성함, 연락처, 이메일 · 목적: 강의 문의 확인과 회신 · 보관: 문의 처리 후 지체 없이 파기</span></label>
           <div class="hp" aria-hidden="true"><label>비워 두세요<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
         </div>
@@ -1493,7 +1494,7 @@ $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
   for(const [n,l] of need){if(!val(n)){show('err',l+' 적어 주세요.');f.elements[n].focus();return}}
   if(!f.elements['이메일'].checkValidity()){show('err','이메일 주소 형식을 확인해 주세요.');f.elements['이메일'].focus();return}
   if(!f.elements['동의'].checked){show('err','개인정보 수집·이용에 동의해 주셔야 보낼 수 있어요.');f.elements['동의'].focus();return}
-  const fields=['기관명','담당자','연락처','이메일','희망일정','대상인원','희망주제','문의내용'];
+  const fields=['기관명','담당자','연락처','이메일','희망일정','대상인원','희망주제','교육예산','문의내용'];
   const subject='[강의 문의] '+val('기관명')+(val('희망일정')?' / '+val('희망일정'):'');
   const body=fields.map(n=>n+': '+(val(n)||'-')).join('\n');
   btn.disabled=true;btn.textContent='보내는 중…';show('wait','문의서를 보내고 있어요.');
