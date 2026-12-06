@@ -172,6 +172,7 @@ h3{text-wrap:balance}
 @media(max-width:560px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="stats" aria-label="성과 지표">
+  <p class="stH"><span>By the numbers</span></p>
   <div class="wrap sg">
     <a class="st rv" href="#career"><b><em class="cu" data-n="25">25</em>년+</b><span>현장 실무 경력</span></a>
     <a class="st rv" href="#cases"><b><em class="cu" data-n="1000">1,000</em>명+</b><span>누적 교육생</span></a>
@@ -181,6 +182,8 @@ h3{text-wrap:balance}
     <a class="st rv" href="#overview"><b><em class="cu" data-n="100">100</em>곳+</b><span>화성 중소기업 홍보영상·웹사이트</span></a>
   </div>
 </section>
+<section class="cred" aria-label="전문가 이력 요약"><div class="wrap"><p class="credH"><span>Credentials</span>검증 가능한 이력으로 말합니다</p><ul class="credL"><li><a href="#career"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></i><span><small>학력</small><b>경희대학교 언론정보대학원 언론학 석사</b></span></a></li><li><a href="#career"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i><span><small>방송 현장</small><b>CBS·MBN 방송 PD · SBS 카메라맨</b></span></a></li><li><a href="#profile"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M5 10v6l7 4 7-4v-6"/></svg></i><span><small>교육 현직</small><b>국제융합인재교육평가원 전임교수</b></span></a></li><li><a href="#book"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M8 7h7M8 11h5"/></svg></i><span><small>저술</small><b>저서·공저 6권 · 출판사 「작가의 창」 대표</b></span></a></li><li><a href="#career"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg></i><span><small>자격</small><b>평생교육사 · AI리터러시지도사 등 18개</b></span></a></li><li><a href="#press"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></i><span><small>언론</small><b>교육 활동 언론보도 13건</b></span></a></li></ul></div></section>
+
 
 <style>
 .pf{background:linear-gradient(180deg,#fff 0%,#F7F8FB 100%)}
@@ -216,7 +219,8 @@ h3{text-wrap:balance}
         <p>2017년 민들레미디어를 창업해 화성 지역 중소기업 <b>100여 곳</b>의 홍보영상과 웹사이트를 직접 만들었고, 이 제작 경험을 바탕으로 학교·대학·도서관·공공기관·군·기업에서 생성형 AI 활용, AI 영상제작, 바이브코딩, SEO·AEO·GEO 퍼스널브랜딩을 <b>실습 80%</b>로 가르칩니다.</p>
         <p>2017년부터 <b><span class="recCount">250</span>건 이상의 교육 기록</b>과 누적 교육생 <b>1,000명 이상</b>, 교육 만족도 <b>약 98%</b>를 쌓았으며, 「AI 영상제작의 기초부터 실전까지」 등 <b>저서·공저 6권</b>을 펴냈습니다.</p>
       </div>
-      <div class="acts"><a class="btn by" href="#contact">강의 요청하기</a></div>
+      <figure class="sig"><blockquote>“배움에서 실행으로. 직접 경험하고 자신의 역량으로 만드는 것이 진짜 교육입니다.”</blockquote><figcaption><b>김유성</b><span>AI콘텐츠마케팅연구소 유쌤클래스 소장</span></figcaption></figure>
+      <div class="acts"><a class="btn by" href="#contact">강의 요청하기</a><a class="btn bo" href="#career">경력 · 학력 보기</a></div>
     </article>
     <aside class="pfc rv" aria-label="프로필 요약">
       <h3>Profile at a glance</h3>
@@ -925,6 +929,7 @@ h3{text-wrap:balance}
 .qs button:hover{background:var(--navy);color:#fff}
 @media(max-width:420px){.fab span{display:none}.fab{padding:0 7px}}
 </style>
+<button class="totop" type="button" id="toTop" aria-label="맨 위로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg><span>TOP</span></button>
 <button class="fab" type="button" data-ai aria-controls="chat"><i>AI</i><span>AI비서에게 묻기</span></button>
 <div class="chat" id="chat" role="dialog" aria-label="유쌤 AI비서">
   <header><div class="cav" aria-hidden="true">AI<i></i></div><div class="cht"><b>유쌤 AI비서</b><small><i></i>지금 바로 답해 드려요</small></div><button type="button" id="chatReset" class="crs" aria-label="처음부터 다시" title="처음부터 다시">↺</button><button type="button" id="chatX" aria-label="닫기">×</button></header>
@@ -1444,6 +1449,40 @@ html{scrollbar-color:#C7CDD9 transparent}
 .fq .fqn{flex:none;font-size:13px;font-weight:800;color:var(--goldT);margin-right:10px;font-family:inherit;letter-spacing:0}
 .fq summary{justify-content:flex-start}.fq summary::after{margin-left:auto}
 @media(max-width:560px){.fqp{gap:6px}.fqp button{min-width:40px;height:40px}.fqp .fqc{width:100%;margin:6px 0 0;text-align:center}}
+
+/* 신뢰 레이어 */
+.stH{max-width:1200px;margin:0 auto 14px;padding:0 max(4vw,16px)}
+.stH span{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#E7C569}
+.stH span::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,#E7C569,transparent)}
+.stats{padding-top:34px!important}
+.cred{background:linear-gradient(180deg,#0A1530 0%,#0C1A3A 100%);border-bottom:1px solid rgba(231,197,105,.22);padding:34px 0 40px;position:relative}
+.cred::before{content:"";position:absolute;left:50%;top:0;width:min(1100px,90%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(231,197,105,.45),transparent)}
+.credH{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:0 0 18px;color:#fff;font-size:clamp(18px,2vw,22px);font-weight:800;letter-spacing:-.03em}
+.credH span{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#E7C569}
+.credL{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.credL a{display:flex;align-items:center;gap:14px;height:100%;padding:16px 18px;border-radius:16px;text-decoration:none;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(231,197,105,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .25s,transform .25s,background .25s}
+.credL a:hover{border-color:rgba(231,197,105,.6);transform:translateY(-2px);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+.credL i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(150deg,#FFE7A0,#C9983A);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px -8px rgba(201,152,58,.8)}
+.credL svg{width:22px;height:22px;fill:none;stroke:#0C1830;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.credL small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:#E7C569;margin-bottom:2px}
+.credL b{display:block;color:#fff;font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+@media(max-width:900px){.credL{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.credL{grid-template-columns:1fr}.credL a{padding:14px 16px}}
+.sig{margin:22px 0 4px;padding:18px 22px 16px;border-left:3px solid var(--gold);background:linear-gradient(90deg,#FFFAEB,rgba(255,250,235,0));border-radius:0 14px 14px 0}
+.sig blockquote{margin:0;font-family:var(--quote,"Noto Serif KR",serif);font-size:clamp(17px,1.6vw,19px);font-weight:600;line-height:1.6;color:#0C1830;letter-spacing:-.02em}
+.sig figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:10px}
+.sig figcaption b{font-family:var(--quote,"Noto Serif KR",serif);font-size:20px;font-weight:700;color:#0C1830;letter-spacing:.08em;font-style:italic}
+.sig figcaption span{font-size:13px;color:var(--sub);font-weight:600}
+.bio .acts{display:flex;flex-wrap:wrap;gap:10px}
+
+.totop{position:fixed;right:18px;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:54px;height:54px;border-radius:50%;border:1px solid rgba(231,197,105,.7);background:linear-gradient(160deg,#fff,#F3F0E6);color:#0C1830;font:inherit;cursor:pointer;box-shadow:0 12px 28px -10px rgba(10,21,48,.45),inset 0 1px 0 #fff;transition:opacity .25s,transform .25s,background .2s}
+.totop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:-2px}
+.totop span{font-size:11px;font-weight:900;letter-spacing:.08em;line-height:1}
+.totop:hover{background:linear-gradient(160deg,#FFE7A0,#E2B04A)}
+.totop.hide{opacity:0;transform:translateY(14px) scale(.9);pointer-events:none}
+.fab{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px)!important;right:18px!important}
+.chat{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 132px)!important;max-height:min(680px,calc(100dvh - 160px))!important}
+@media(max-width:560px){.totop{right:14px;width:50px;height:50px}.fab{right:14px!important;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 62px)!important}.chat{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 122px)!important;max-height:calc(100dvh - 140px)!important}}
 </style>
 <script>
 {
@@ -1824,6 +1863,10 @@ const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"']/g,c=>(
  drawCats();greet();
 }
 
+
+/* TOP 버튼 */
+{const t=document.getElementById('toTop');const upd=()=>t.classList.toggle('hide',scrollY<500);upd();addEventListener('scroll',upd,{passive:true});
+ t.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:r?'auto':'smooth'});document.getElementById('chat')?.classList.remove('open')});}
 </script>
 </body>
 </html>
