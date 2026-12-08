@@ -1923,5 +1923,45 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-topic]');
   if(k==='f12'||(c&&k==='u')||(c&&e.shiftKey&&['i','j','c'].includes(k))||(e.metaKey&&e.altKey&&['i','j','c','u'].includes(k))){e.preventDefault();e.stopPropagation()}},true);
  document.addEventListener('dragstart',e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()});}
 </script>
+<!-- =========================================================
+     #contact 정확 이동 보정 (퀵메뉴 '강의·교육 문의하기' 등 외부 링크로 들어올 때)
+     - 이미지·목록이 늦게 그려져 위치가 밀리는 문제를 잡아 줌
+     - 상단 고정 헤더(.hd) 바로 아래에 '강의 · 제작 문의' 박스 맨 위가 오도록 맞춤
+========================================================= -->
+<script>
+(function(){
+  var ID='contact', GAP=14, KEEP=4000;
+  var isHash=function(){return location.hash==='#'+ID};
+  if(!isHash())return;
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(_){}
+
+  var stopped=false, ro=null;
+  function go(){
+    if(stopped)return;
+    var sec=document.getElementById(ID); if(!sec)return;
+    var hd=document.querySelector('.hd');
+    var hb=hd?Math.max(0,hd.getBoundingClientRect().bottom):0;
+    /* 섹션 자체에는 transform이 없어 정확한 위치 계산 가능 */
+    var y=sec.getBoundingClientRect().top+window.pageYOffset-hb-GAP;
+    /* html의 scroll-behavior:smooth 를 무시하고 즉시 이동 */
+    window.scrollTo({top:Math.max(0,y),left:0,behavior:'instant'});
+    /* 문의 박스가 아직 숨김 상태면 바로 보이게 */
+    var ct=sec.querySelector('.rv'); if(ct)ct.classList.add('on');
+  }
+  function stop(){stopped=true;if(ro)ro.disconnect()}
+
+  /* 방문자가 직접 스크롤·터치하면 보정 중단 */
+  ['wheel','touchmove','keydown','mousedown'].forEach(function(ev){
+    window.addEventListener(ev,stop,{passive:true,once:true});
+  });
+
+  if('ResizeObserver' in window){ro=new ResizeObserver(go);ro.observe(document.body)}
+  [0,80,250,600,1000,1600,2400,3200].forEach(function(t){setTimeout(go,t)});
+  window.addEventListener('load',go);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
+  setTimeout(stop,KEEP);
+})();
+</script>
+<!-- #contact 정확 이동 보정 END -->
 </body>
 </html>
