@@ -1924,42 +1924,47 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-topic]');
  document.addEventListener('dragstart',e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()});}
 </script>
 <!-- =========================================================
-     #contact 정확 이동 보정 (퀵메뉴 '강의·교육 문의하기' 등 외부 링크로 들어올 때)
+     #contact 정확 이동 보정 v2 (퀵메뉴 '강의·교육 문의하기' 등 외부 링크로 들어올 때)
      - 이미지·목록이 늦게 그려져 위치가 밀리는 문제를 잡아 줌
      - 상단 고정 헤더(.hd) 바로 아래에 '강의 · 제작 문의' 박스 맨 위가 오도록 맞춤
+     - 페이지 로딩이 끝난 뒤 1.5초까지(최대 12초) 계속 보정
 ========================================================= -->
 <script>
 (function(){
-  var ID='contact', GAP=14, KEEP=4000;
-  var isHash=function(){return location.hash==='#'+ID};
-  if(!isHash())return;
+  var ID='contact', GAP=14, AFTER_LOAD=1500, MAX=12000;
+  if(location.hash!=='#'+ID)return;
   try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(_){}
 
-  var stopped=false, ro=null;
+  var stopped=false, ro=null, iv=null;
   function go(){
     if(stopped)return;
     var sec=document.getElementById(ID); if(!sec)return;
     var hd=document.querySelector('.hd');
     var hb=hd?Math.max(0,hd.getBoundingClientRect().bottom):0;
-    /* 섹션 자체에는 transform이 없어 정확한 위치 계산 가능 */
     var y=sec.getBoundingClientRect().top+window.pageYOffset-hb-GAP;
-    /* html의 scroll-behavior:smooth 를 무시하고 즉시 이동 */
-    window.scrollTo({top:Math.max(0,y),left:0,behavior:'instant'});
-    /* 문의 박스가 아직 숨김 상태면 바로 보이게 */
+    if(Math.abs(window.pageYOffset-y)>2){
+      window.scrollTo({top:Math.max(0,y),left:0,behavior:'instant'});
+    }
     var ct=sec.querySelector('.rv'); if(ct)ct.classList.add('on');
   }
-  function stop(){stopped=true;if(ro)ro.disconnect()}
+  function stop(){stopped=true;if(ro)ro.disconnect();if(iv)clearInterval(iv)}
 
-  /* 방문자가 직접 스크롤·터치하면 보정 중단 */
+  /* 방문자가 직접 스크롤·터치·키 입력하면 보정 중단 */
   ['wheel','touchmove','keydown','mousedown'].forEach(function(ev){
     window.addEventListener(ev,stop,{passive:true,once:true});
   });
 
   if('ResizeObserver' in window){ro=new ResizeObserver(go);ro.observe(document.body)}
-  [0,80,250,600,1000,1600,2400,3200].forEach(function(t){setTimeout(go,t)});
-  window.addEventListener('load',go);
+  iv=setInterval(go,150);
+  go();
+  document.addEventListener('DOMContentLoaded',go);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
-  setTimeout(stop,KEEP);
+  /* 이미지까지 모두 로딩된 뒤 1.5초 더 보정하고 종료 */
+  function afterLoad(){go();setTimeout(function(){go();stop()},AFTER_LOAD)}
+  if(document.readyState==='complete')afterLoad();else window.addEventListener('load',afterLoad);
+  /* 백그라운드 탭으로 열렸다가 나중에 볼 때도 맞춤 */
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});
+  setTimeout(stop,MAX);
 })();
 </script>
 <!-- #contact 정확 이동 보정 END -->
