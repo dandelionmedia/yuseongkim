@@ -1503,6 +1503,7 @@ button,a,label,summary{touch-action:manipulation}
 .qtg{padding:12px 14px 14px;border:1px solid rgba(12,24,48,.08);border-radius:14px;background:#FAFBFD;margin-bottom:8px}
 .qtgt{margin:0 0 8px!important;font-size:12.5px!important;font-weight:800;color:var(--goldT,#8E6A1A)!important;letter-spacing:.02em}
 @media(max-width:520px){.qtg{padding:10px 10px 12px}}
+html.cvoff #overview,html.cvoff #why,html.cvoff #career,html.cvoff #book,html.cvoff #programs,html.cvoff #press,html.cvoff #production,html.cvoff #study,html.cvoff #community,html.cvoff #faq,html.cvoff #channels{content-visibility:visible!important}
 </style>
 <script>
 {
@@ -1922,6 +1923,18 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-topic]');
  document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
   if(k==='f12'||(c&&k==='u')||(c&&e.shiftKey&&['i','j','c'].includes(k))||(e.metaKey&&e.altKey&&['i','j','c','u'].includes(k))){e.preventDefault();e.stopPropagation()}},true);
  document.addEventListener('dragstart',e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()});}
+
+/* 페이지 안 이동(메뉴·버튼): 상단 메뉴 높이를 빼고 정확한 위치로, 도착 후 한 번 더 맞춤 */
+{const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const off=()=>{const h=document.querySelector('.hd');return (h?Math.max(0,h.getBoundingClientRect().bottom):0)+10};
+ const yOf=t=>Math.max(0,t.getBoundingClientRect().top+scrollY-off());
+ window.goTo=(t,smooth=true)=>{document.documentElement.classList.add('cvoff');
+  requestAnimationFrame(()=>{scrollTo({top:yOf(t),behavior:(R||!smooth)?'auto':'smooth'});
+   [450,900,1400,2000].forEach(ms=>setTimeout(()=>{const d=yOf(t)-scrollY;if(Math.abs(d)>3&&!(scrollY+innerHeight>=document.documentElement.scrollHeight-2&&d>0))scrollTo({top:yOf(t),behavior:'auto'})},ms))})};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.dataset.topic)return;
+  const id=decodeURIComponent(a.getAttribute('href').slice(1));const t=id&&document.getElementById(id);if(!t)return;
+  e.preventDefault();goTo(t);if(history.replaceState)history.replaceState(null,'','#'+id);});
+ if(location.hash.length>1){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)setTimeout(()=>goTo(t,false),60)}}
 </script>
 </body>
 </html>
