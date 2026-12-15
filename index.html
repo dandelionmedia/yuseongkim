@@ -565,19 +565,19 @@ h3{text-wrap:balance}
     <p class="lead">2017년 용인 토월초등학교 미디어교육에서 시작해 유치원, 대학, 도서관, 군부대, 공기업까지 현장에서 직접 강의했습니다. 성균관대학교 교수 대상 생성형 AI 교수법 워크숍은 강의만족도 93.8점(100점 만점)을 받았습니다.</p>
     <div class="cg" id="caseList"></div>
 
-    <div class="galh"><h3 class="sub3" style="margin:0">교육 현장 기록</h3><a class="btn bo" href="https://www.yussamclass.com/130" target="_blank" rel="noopener">공식 갤러리 전체 보기</a></div>
+    <div class="galh"><h3 class="sub3 csh" style="margin:0"><span>Field Records</span>교육 현장 기록</h3><a class="btn bo" href="https://www.yussamclass.com/130" target="_blank" rel="noopener">공식 갤러리 전체 보기</a></div>
     <p class="src" id="galUpd" style="margin:6px 0 18px"></p>
     <div class="gal" id="gal" aria-label="교육 현장 기록" style="margin-top:0"></div>
     <div style="text-align:center;margin-top:24px"><button class="btn bo" type="button" id="galMore">현장 기록 더 보기</button></div>
 
-    <h3 class="sub3" id="records">연도별 교육 기록</h3>
+    <div class="recwrap"><h3 class="sub3 csh" id="records"><span>Archive</span>연도별 교육 기록</h3>
     <div class="recNote"><b>2017년부터 진행한 250건 이상의 강의</b> 가운데 <b>주요 강의 <span class="recMain">197</span>건</b>을 골라 연도별로 정리했습니다.</div>
     <p style="margin:0;color:var(--sub)">기관 이름이나 주제로 찾아보세요. 예: 보건교사, 북튜브, 유치원</p>
     <div class="rec">
       <div class="rtool" id="ytabs" role="group" aria-label="연도 선택"></div>
       <ul class="rl" id="rl"></ul>
       <button class="btn bo rmore" type="button" id="rmore">더 보기</button>
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -1789,6 +1789,48 @@ a:not(.btn):not(.act):focus-visible{border-radius:6px}
 @media(max-width:900px){.pgflow .steps{grid-template-columns:1fr 1fr}.pgflow .steps li::after{display:none}}
 @media(max-width:560px){.pgflow .steps{grid-template-columns:1fr}#programs .pc{padding:24px 20px 22px!important}#programs .pc::after{left:20px;right:20px}.pgh{font-size:21px!important}}
 #programs .pc .no{color:#FFD866!important;background:linear-gradient(150deg,#1F3570,#0C1830)!important;border:0!important;font-size:16px!important}
+
+/* 교육사례 고급화 */
+#cases .cg{gap:20px}
+#cases .cgx{position:relative;padding:28px 24px 24px!important;border-radius:22px;background:linear-gradient(180deg,#fff,#FCFCFE);border:1px solid rgba(12,24,48,.07);box-shadow:0 1px 2px rgba(12,24,48,.04),0 24px 48px -32px rgba(12,24,48,.4);overflow:hidden}
+#cases .cgx::after{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--cgc,linear-gradient(90deg,#C29A3E,#FFD866))}
+#cases .cg0{--cgc:linear-gradient(90deg,#F59E0B,#FFD866)}#cases .cg1{--cgc:linear-gradient(90deg,#1E3A8A,#3B82F6)}#cases .cg2{--cgc:linear-gradient(90deg,#0F766E,#34D399)}#cases .cg3{--cgc:linear-gradient(90deg,#0C1830,#C29A3E)}
+#cases .cge{margin:0 0 6px!important;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#A7894A}
+#cases .cgx h3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px!important;padding-bottom:14px;border-bottom:1px solid rgba(12,24,48,.08);font-size:20px!important;color:#0C1830;letter-spacing:-.03em}
+#cases .cgc{font-style:normal;flex:none;font-size:13.5px;font-weight:800;color:#0C1830;background:#FFE7A0;border-radius:999px;padding:3px 11px}
+#cases .cgc::after{content:"곳"}
+#cases .cgx .chips{gap:7px}
+#cases .cgx .chips span{padding:6px 12px;border-radius:10px;background:#F6F7FB;border:1px solid rgba(12,24,48,.06);font-size:14.5px;font-weight:600;color:#1C2A48;box-shadow:none}
+.csh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:24px!important;letter-spacing:-.035em;color:#0C1830}
+.csh span{font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#A7894A}
+#cases .galh{margin-top:56px;padding-top:34px;border-top:1px solid rgba(12,24,48,.08)}
+#galUpd{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#F6F1E3;font-size:13.5px!important;color:#7A5A14!important;font-weight:700}
+#galUpd:not(:empty)::before{content:"";width:7px;height:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+#cases .gal{gap:22px!important}
+#cases .gal>a{display:flex;flex-direction:column;padding:10px 10px 16px;border-radius:20px;background:#fff;border:1px solid rgba(12,24,48,.07);box-shadow:0 18px 40px -30px rgba(12,24,48,.5);text-decoration:none;transition:transform .3s,box-shadow .3s,border-color .3s}
+@media(hover:hover){#cases .gal>a:hover{transform:translateY(-5px);border-color:rgba(194,154,62,.45);box-shadow:0 30px 56px -30px rgba(12,24,48,.55)}#cases .gal>a:hover .gimg{transform:scale(1.04)}}
+#cases .gal .im{border-radius:14px;overflow:hidden}
+#cases .gal .gimg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#cases .gal small{display:block;margin:14px 6px 6px;font-size:13px;font-weight:800;letter-spacing:.01em;color:#A7894A}
+#cases .gal>a>span{margin:0 6px;font-size:15px;font-weight:600;line-height:1.55;color:#1C2A48}
+#cases .gnew{background:linear-gradient(135deg,#FFE7A0,#E2AD3C)!important;color:#0C1830!important;font-weight:900!important;border-radius:8px!important;box-shadow:0 6px 14px -6px rgba(226,173,60,.8)}
+.recwrap{margin-top:56px;padding:32px clamp(20px,3vw,36px) 30px;border-radius:24px;background:#fff;border:1px solid rgba(12,24,48,.07);box-shadow:0 24px 48px -32px rgba(12,24,48,.4)}
+.recwrap .csh{margin:0 0 16px!important}
+.recwrap .recNote{margin:0 0 10px}
+#cases .rtool{gap:8px}
+#cases .yr{border-radius:12px!important;padding:8px 14px!important;background:#F6F7FB!important;border:1px solid rgba(12,24,48,.08)!important;color:#1C2A48!important;font-weight:700}
+#cases .yr small{color:#8A93A8}
+#cases .yr[aria-pressed=true]{background:linear-gradient(150deg,#1F3570,#0C1830)!important;border-color:#0C1830!important;color:#FFD866!important;box-shadow:0 10px 20px -12px rgba(12,24,48,.8)}
+#cases .yr[aria-pressed=true] small{color:#E7C569}
+#rq{border-radius:12px!important;padding-left:40px!important;background:#F6F7FB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%237A5A14' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m16 16-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center!important}
+#rq:focus{background-color:#fff!important;border-color:#C29A3E!important;box-shadow:0 0 0 4px rgba(194,154,62,.16)!important;outline:none}
+#cases .rl li{border-radius:12px;padding-left:10px!important;padding-right:10px!important;transition:background .2s}
+@media(hover:hover){#cases .rl li:hover{background:#FAF7EE}}
+#cases .rl time{display:inline-block;height:fit-content;padding:2px 9px;border-radius:8px;background:#F6F1E3;color:#7A5A14!important;font-size:13.5px;font-weight:800}
+#cases .rl b{color:#0C1830}
+@media(max-width:560px){#cases .cgx{padding:24px 18px 20px!important}.csh{font-size:21px!important}#cases .gal>a{padding:8px 8px 14px}}
+#cases .rl li{grid-template-columns:auto minmax(0,1fr)!important;column-gap:14px}#cases .rl time{white-space:nowrap}
+#cases .cgx h3{font-size:19px!important;white-space:nowrap}@media(max-width:1180px){#cases .cgx h3{white-space:normal}}
 </style>
 <script>
 {
@@ -1928,7 +1970,7 @@ $('lic').innerHTML=LIC.map(x=>/^(평생교육사|청소년지도사)/.test(x)?`<
 const PTOPIC=['생성형 AI 활용 업무혁신 (ChatGPT·Gemini·Claude)','AI 영상제작 기초부터 실전까지','SNS 퍼스널브랜딩','바이브코딩 웹앱 · 게임 만들기','AI리터러시지도사 강사양성과정','홍보영상 · 홈페이지 제작 상담'];
 $('pgList').innerHTML=PROGRAMS.map((p,i)=>`<article class="card pc rv"><span class="no">${String(i+1).padStart(2,"0")}</span><h3>${esc(p.n)}</h3><dl><dt>대상</dt><dd>${esc(p.who)}</dd><dt>시간</dt><dd>${esc(p.time)}</dd></dl><p>${esc(p.d).replace(/\n/g,'<br>')}</p><a class="btn by" href="#contact" data-topic="${esc(PTOPIC[i]||'')}">이 과정 문의하기</a></article>`).join('');
 $('fields').innerHTML=FIELDS.map((f,i)=>`<li class="rv"><b><span>${String(i+1).padStart(2,'0')}</span>${esc(f[0])}</b><p>${esc(f[1])}</p>${f[2].split(',').map(t=>`<em>${esc(t)}</em>`).join('')}</li>`).join('');
-$('caseList').innerHTML=CASES.map(c=>`<div class="card rv"><h3>${esc(c.g)}<span>${esc(c.e)}</span></h3><div class="chips">${c.l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+$('caseList').innerHTML=CASES.map((c,ci)=>`<div class="card rv cgx cg${ci}"><p class="cge">${esc(c.e)}</p><h3>${esc(c.g)}</h3><div class="chips">${c.l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
 const galCls=c=>c.includes('학교')?'sch':c.includes('공공')?'pub':'biz';
 let GAL=[],galShown=8;
 const fmtD=d=>d?d.replace(/-/g,'.'):'';
