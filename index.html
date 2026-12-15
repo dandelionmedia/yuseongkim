@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://formsubmit.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <script type="application/ld+json">
@@ -2224,14 +2225,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')chat.classList.remov
   ok.textContent=done?'복사했습니다. 공문·홍보물에 붙여 쓰세요.':'복사가 막혀 있어요. 소개문을 길게 눌러 직접 복사해 주세요.';ok.classList.add('on');setTimeout(()=>ok.classList.remove('on'),3500)});}
 
 /* 문의서 공통 메일 전송 (FormSubmit) */
-async function sendMail(to,data){data._url=location.href.split('#')[0];if(!data._cc)data._cc='kyseong3@gmail.com';/* 확인용 사본: Gmail */
+async function sendMail(to,data,onLate){data._url=location.href.split('#')[0];if(!data._cc)data._cc='kyseong3@gmail.com';/* 확인용 사본: Gmail */
+ /* 빠른 전송: 사전 확인(preflight) 없는 단순 요청 + keepalive(페이지를 닫아도 전송 계속) */
+ const body=new URLSearchParams();Object.keys(data).forEach(k=>body.append(k,data[k]==null?'':String(data[k])));const bs=body.toString();
  const ctl=typeof AbortController!=='undefined'?new AbortController():null;const t=ctl&&setTimeout(()=>ctl.abort(),60000);
- try{const go=()=>fetch('https://formsubmit.co/ajax/'+to,{method:'POST',mode:'cors',referrerPolicy:'no-referrer-when-downgrade',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined});
+ const real=(async()=>{try{const go=()=>fetch('https://formsubmit.co/ajax/'+to,{method:'POST',mode:'cors',keepalive:bs.length<60000,referrerPolicy:'no-referrer-when-downgrade',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},body:bs,signal:ctl?ctl.signal:undefined});
   let r=await go();if(r.status>=500||r.status===429){await new Promise(z=>setTimeout(z,1500));r=await go()}
   const j=await r.json().catch(()=>({}));
   if(r.ok&&String(j.success)!=='false')return{ok:true,msg:j.message||''};
   return{ok:false,act:/activat/i.test(j.message||''),msg:j.message||('HTTP '+r.status)};
- }catch(e){/* 요청은 서버에 도착했지만 응답을 읽지 못한 경우(보안 정책·느린 응답)가 많아 접수로 처리 */if(navigator.onLine!==false)return{ok:true,uncertain:true,msg:String(e&&e.name||e)};return{ok:false,net:true,msg:'offline'}}finally{if(t)clearTimeout(t)}}
+ }catch(e){/* 요청은 서버에 도착했지만 응답을 읽지 못한 경우(보안 정책·느린 응답)가 많아 접수로 처리 */if(navigator.onLine!==false)return{ok:true,uncertain:true,msg:String(e&&e.name||e)};return{ok:false,net:true,msg:'offline'}}finally{if(t)clearTimeout(t)}})();
+ /* 3초 안에 답이 없으면 먼저 접수 화면을 보여 주고, 전송은 뒤에서 계속 */
+ const early=new Promise(z=>setTimeout(()=>z({ok:true,early:true}),3000));
+ const first=await Promise.race([real,early]);
+ if(first.early)real.then(r=>{try{onLate&&onLate(r)}catch(_){}});
+ return first}
+/* 입력을 시작하면 전송 서버와 미리 연결해 두기 */
+{let w=0;const warm=()=>{if(w)return;w=1;const l=document.createElement('link');l.rel='preconnect';l.href='https://formsubmit.co';l.crossOrigin='anonymous';document.head.appendChild(l)};['qform','pform'].forEach(id=>{const f=document.getElementById(id);f&&f.addEventListener('focusin',warm,{once:true});f&&f.addEventListener('pointerdown',warm,{once:true})})}
 /* 강의 문의서: 이메일 전송 (GitHub Pages 등 외부 전송이 되는 곳) → 안 되면 메일 앱 열기 */
 {const f=document.getElementById('qform'),msg=document.getElementById('qmsg'),btn=document.getElementById('qsend'),TO='kyseong3@naver.com';
  const show=(cls,html)=>{msg.className='qmsg on '+cls;msg.innerHTML=html};
@@ -2246,15 +2256,14 @@ async function sendMail(to,data){data._url=location.href.split('#')[0];if(!data.
   const subject='[강의 문의] '+val('기관명')+(val('희망일정')?' / '+val('희망일정'):'');
   const body=fields.map(n=>n+': '+(val(n)||'-')).join('\n');
   btn.disabled=true;btn.textContent='보내는 중…';show('wait','문의서를 보내고 있어요. 잠시만 기다려 주세요.');
-  try{const data={_subject:subject,_template:'table',_replyto:val('이메일'),_captcha:'false'};fields.forEach(n=>data[n]=val(n)||'-');
-   const res=await sendMail(TO,data);if(!res.ok)throw res;
-   f.reset();show('ok','<b>문의가 접수되었습니다.</b> 김유성 소장이 확인한 뒤 적어 주신 연락처로 회신드립니다.'+(res.uncertain?'<br><small>혹시 2일 안에 회신이 없으면 010-2781-9669 또는 kyseong3@naver.com으로 연락 주세요.</small>':''));
-  }catch(err){
-   const href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  const lateFail=()=>{const href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
    show('err','<b>자동 전송이 잠시 원활하지 않아요.</b> 입력하신 내용은 그대로 있어요. 아래 「메일 앱으로 보내기」를 누르면 내용이 채워진 메일이 열리고, 「내용 복사」로 복사해 보내셔도 됩니다.<br><a class="btn bn" id="qmail">메일 앱으로 보내기</a><button class="btn bo" type="button" id="qcopy">내용 복사</button><br><small>메일 주소: '+TO+'</small>');
    document.getElementById('qmail').href=href;
-   document.getElementById('qcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('받는 사람: '+TO+'\n제목: '+subject+'\n\n'+body);document.getElementById('qcopy').textContent='복사했어요'}catch(_){document.getElementById('qcopy').textContent='복사가 막혀 있어요'}});
-  }finally{btn.disabled=false;btn.textContent='문의 보내기'}
+   document.getElementById('qcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('받는 사람: '+TO+'\n제목: '+subject+'\n\n'+body);document.getElementById('qcopy').textContent='복사했어요'}catch(_){document.getElementById('qcopy').textContent='복사가 막혀 있어요'}});};
+  try{const data={_subject:subject,_template:'table',_replyto:val('이메일'),_captcha:'false'};fields.forEach(n=>data[n]=val(n)||'-');
+   const res=await sendMail(TO,data,r=>{if(r.ok){f.reset();}else{lateFail()}});if(!res.ok)throw res;
+   if(!res.early){f.reset();}show('ok','<b>문의가 접수되었습니다.</b> 김유성 소장이 확인한 뒤 적어 주신 연락처로 회신드립니다.'+(res.uncertain?'<br><small>혹시 2일 안에 회신이 없으면 010-2781-9669 또는 kyseong3@naver.com으로 연락 주세요.</small>':''));
+  }catch(err){lateFail()}finally{btn.disabled=false;btn.textContent='문의 보내기'}
  });}
 
 /* 문의 탭 + 제작 문의서 */
@@ -2283,14 +2292,14 @@ async function sendMail(to,data){data._url=location.href.split('#')[0];if(!data.
   const subject='[제작 문의] '+cats.join(' · ')+' / '+val('회사기관명');
   const body=rows.map(([k,v])=>k+': '+(v||'-')).join('\n');
   btn.disabled=true;btn.textContent='보내는 중…';show('wait','제작 문의서를 보내고 있어요. 잠시만 기다려 주세요.');
-  try{const data={_subject:subject,_template:'table',_replyto:val('이메일'),_captcha:'false'};rows.forEach(([k,v])=>data[k]=v||'-');
-   const res=await sendMail(TO,data);if(!res.ok)throw res;
-   fp.reset();sync();show('ok','<b>제작 문의가 접수되었습니다.</b> 김유성 소장이 확인한 뒤 적어 주신 연락처로 견적과 진행 방법을 안내드립니다.'+(res.uncertain?'<br><small>혹시 2일 안에 회신이 없으면 010-2781-9669 또는 kyseong3@naver.com으로 연락 주세요.</small>':''));
-  }catch(err){const href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  const lateFail=()=>{const href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
    show('err','<b>자동 전송이 잠시 원활하지 않아요.</b> 입력하신 내용은 그대로 있어요. 아래 「메일 앱으로 보내기」를 누르면 내용이 채워진 메일이 열리고, 「내용 복사」로 복사해 보내셔도 됩니다.<br><a class="btn bn" id="pmail">메일 앱으로 보내기</a><button class="btn bo" type="button" id="pcopy">내용 복사</button><br><small>메일 주소: '+TO+'</small>');
    document.getElementById('pmail').href=href;
-   document.getElementById('pcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('받는 사람: '+TO+'\n제목: '+subject+'\n\n'+body);document.getElementById('pcopy').textContent='복사했어요'}catch(_){document.getElementById('pcopy').textContent='복사가 막혀 있어요'}});
-  }finally{btn.disabled=false;btn.textContent='제작 문의 보내기'}});}
+   document.getElementById('pcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('받는 사람: '+TO+'\n제목: '+subject+'\n\n'+body);document.getElementById('pcopy').textContent='복사했어요'}catch(_){document.getElementById('pcopy').textContent='복사가 막혀 있어요'}});};
+  try{const data={_subject:subject,_template:'table',_replyto:val('이메일'),_captcha:'false'};rows.forEach(([k,v])=>data[k]=v||'-');
+   const res=await sendMail(TO,data,r=>{if(r.ok){fp.reset();sync();}else{lateFail()}});if(!res.ok)throw res;
+   if(!res.early){fp.reset();sync();}show('ok','<b>제작 문의가 접수되었습니다.</b> 김유성 소장이 확인한 뒤 적어 주신 연락처로 견적과 진행 방법을 안내드립니다.'+(res.uncertain?'<br><small>혹시 2일 안에 회신이 없으면 010-2781-9669 또는 kyseong3@naver.com으로 연락 주세요.</small>':''));
+  }catch(err){lateFail()}finally{btn.disabled=false;btn.textContent='제작 문의 보내기'}});}
 
 {const CATS=[['intro','소개'],['lec','강의'],['prod','제작'],['comm','스터디·커뮤니티'],['book','저서·채널'],['ask','문의·안내']];
 const KB=[
