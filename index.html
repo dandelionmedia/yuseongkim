@@ -124,14 +124,14 @@ h3{text-wrap:balance}
       <p class="one">AI를 배우는 시간을 넘어, 실행 습관을 만드는 강사.<br>방송·미디어 현장 25년 경험을 실습 80% 수업으로 연결합니다.</p>
       <ul class="hk" aria-label="전문 분야"><li>생성형 AI</li><li>AI 영상제작</li><li>바이브코딩</li><li>SEO·AEO·GEO</li><li>퍼스널브랜딩</li><li>콘텐츠마케팅</li></ul>
       <ul class="roles">
-        <li><b>AI콘텐츠마케팅연구소 유쌤클래스</b> 대표강사(소장)</li>
-        <li><b>민들레미디어</b> 대표 (2017년 5월 창업)</li>
-        <li><b>출판사 「작가의 창」</b> 대표</li>
-        <li><b>국제융합인재교육평가원</b> 전임교수</li>
-        <li><b>디지털융합교육원</b> 지도교수</li>
-        <li><b>AI선거전략연구소</b> 연구위원</li>
-        <li><b>한국지식문화원</b> 부회장</li>
-        <li><b>AI리터러시강사협회</b> 임원</li>
+        <li><b>AI콘텐츠마케팅연구소 유쌤클래스</b><em>대표강사(소장)</em></li>
+        <li><b>민들레미디어</b><em>대표 (2017년 5월 창업)</em></li>
+        <li><b>출판사 「작가의 창」</b><em>대표</em></li>
+        <li><b>국제융합인재교육평가원</b><em>전임교수</em></li>
+        <li><b>디지털융합교육원</b><em>지도교수</em></li>
+        <li><b>AI선거전략연구소</b><em>연구위원</em></li>
+        <li><b>한국지식문화원</b><em>부회장</em></li>
+        <li><b>AI리터러시강사협회</b><em>임원</em></li>
       </ul>
       <div class="cta">
         <button class="btn bn" type="button" data-ai>AI비서에게 묻기</button>
@@ -142,7 +142,7 @@ h3{text-wrap:balance}
     <div class="pic rv">
       <svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#FFC93C" stroke-width="2" fill="none"><circle cx="100" cy="100" r="14" fill="#FFC93C"/><g id="sd"><line x1="100" y1="86" x2="100" y2="30"/><circle cx="100" cy="26" r="5"/></g><use href="#sd" transform="rotate(30 100 100)"/><use href="#sd" transform="rotate(60 100 100)"/><use href="#sd" transform="rotate(90 100 100)"/><use href="#sd" transform="rotate(120 100 100)"/><use href="#sd" transform="rotate(150 100 100)"/><use href="#sd" transform="rotate(180 100 100)"/><use href="#sd" transform="rotate(210 100 100)"/><use href="#sd" transform="rotate(240 100 100)"/><use href="#sd" transform="rotate(270 100 100)"/><use href="#sd" transform="rotate(300 100 100)"/><use href="#sd" transform="rotate(330 100 100)"/></g></svg>
       <img src="img/profile.jpg" alt="김유성 소장 프로필 사진" width="900" height="900" fetchpriority="high" decoding="async">
-      <div class="badge"><b>25년+</b><span>방송·미디어 현장 실무</span></div>
+      <div class="badge"><b>25년+</b><span>방송·미디어 현장 실무</span></div><div class="badge b2"><b>1,000명+</b><span>누적 교육생 · 만족도 약 98%</span></div>
     </div>
   </div>
 </section>
@@ -1977,6 +1977,30 @@ a:not(.btn):not(.act):focus-visible{border-radius:6px}
 #contact .fsafe svg{width:15px;height:15px;fill:none;stroke:#B48422;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:860px){#contact .ct{grid-template-columns:1fr!important;padding:28px 18px!important;border-radius:22px!important}#contact .qf{padding:24px 16px!important;border-radius:20px!important}}
 @media(max-width:400px){#contact .ctflow span{font-size:13px}#contact .ctc span{width:54px!important}}
+
+/* HERO 고급화 */
+#about .en:first-of-type{display:inline-flex;align-items:center;gap:12px}
+#about .rv>.en:first-child::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#E7C569)}
+#about h1{background:linear-gradient(180deg,#FFFFFF 30%,#E8EDF7);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+#about .nick{padding:9px 20px!important;border-radius:999px;background:linear-gradient(160deg,rgba(231,197,105,.16),rgba(231,197,105,.04))!important;border:1px solid rgba(231,197,105,.65)!important;color:#FFE29A!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 10px 24px -14px rgba(231,197,105,.6)}
+#about .hk li{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))!important;border:1px solid rgba(231,197,105,.32)!important;color:#F1F4FA!important;backdrop-filter:blur(6px)}
+#about .hk li::before{background:#E7C569!important;box-shadow:0 0 8px rgba(231,197,105,.8)}
+#about .roles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;border-top:0!important;padding-top:6px!important;margin-top:22px}
+#about .roles li{position:relative;display:flex;flex-direction:column;gap:3px;padding:13px 16px 13px 18px!important;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);transition:border-color .2s,transform .2s,background .2s;line-height:1.4!important}
+#about .roles li::before{content:""!important;position:absolute!important;left:0!important;top:14px!important;bottom:14px!important;width:3px!important;height:auto!important;border-radius:0 3px 3px 0!important;transform:none!important;background:linear-gradient(180deg,#FFE29A,#D9A73A)!important;margin:0!important}
+#about .roles li:hover{border-color:rgba(231,197,105,.5);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));transform:translateY(-2px)}
+#about .roles b{font-size:16.5px;color:#fff!important;font-weight:700!important;letter-spacing:-.02em}
+#about .roles em{font-style:normal;font-size:14.5px;color:#E7C569;font-weight:600}
+#about .cta{margin-top:28px}
+#about .cta .btn{min-height:54px;padding-left:26px;padding-right:26px}
+#about .cta .by{box-shadow:0 14px 30px -12px rgba(242,185,46,.75)!important}
+#about .pic::before{box-shadow:0 0 0 1px rgba(231,197,105,.85),0 0 0 9px rgba(231,197,105,.05),0 50px 90px -30px rgba(0,0,0,.75),0 0 90px -10px rgba(231,197,105,.3)!important}
+#about .pic::after{content:"";position:absolute;left:10%;right:10%;bottom:-30px;height:60px;background:radial-gradient(closest-side,rgba(231,197,105,.35),transparent);filter:blur(8px);z-index:-2}
+#about .badge{backdrop-filter:blur(10px);background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(246,242,230,.95))!important;border:1px solid rgba(231,197,105,.6)!important;box-shadow:0 24px 40px -20px rgba(0,0,0,.6)!important}
+#about .badge b{background:linear-gradient(180deg,#C8962E,#8E6A1A);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#about .badge.b2{left:auto!important;right:-64px!important;top:auto!important;bottom:76%!important}
+@media(max-width:1180px){#about .badge.b2{right:-14px!important}}
+@media(max-width:700px){#about .roles{gap:8px!important}#about .roles li{padding:11px 10px 11px 14px!important}#about .roles b{font-size:14.5px;word-break:keep-all}#about .roles em{font-size:13px}#about .rv>.en:first-child::before{display:none}#about .badge{padding:8px 12px!important}#about .badge b{font-size:18px!important}#about .badge span{font-size:12px!important}#about .badge.b2{right:-10px!important;bottom:auto!important;top:-26px!important}}
 </style>
 <script>
 {
