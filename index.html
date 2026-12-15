@@ -514,16 +514,17 @@ h3{text-wrap:balance}
     <h2>교육 프로그램</h2>
     <p class="lead">대상과 시간에 맞춰 구성합니다. 모든 과정은 실습 80%라서, 수업이 끝나면 결과물이 손에 남습니다.</p>
     <div class="pg" id="pgList"></div>
-    <h3 class="fh">강의 · 컨설팅 9개 분야</h3>
+    <h3 class="fh pgh"><span>Fields</span>강의 · 컨설팅 9개 분야</h3>
     <ol class="fields" id="fields"></ol>
-    <h3 class="fh">이렇게 진행합니다</h3>
+    <div class="pgflow"><h3 class="fh pgh pgh2"><span>Process</span>이렇게 진행합니다</h3>
         <ol class="steps">
           <li><b><i>1</i>대상과 목적 파악</b><span>학습자 수준과 기관의 교육 목표를 함께 확인합니다.</span></li>
           <li><b><i>2</i>콘텐츠 기획</b><span>현장에 필요한 주제와 실습 과제를 설계합니다.</span></li>
           <li><b><i>3</i>직접 제작</b><span>AI·편집 도구로 글·이미지·영상·음악 결과물을 완성합니다.</span></li>
           <li><b><i>4</i>현장 실행 · 공유</b><span>만든 콘텐츠를 실제로 쓰고, 배운 내용을 공유까지 합니다.</span></li>
         </ol>
-    <p class="note">교육 대상: 초중고 학생 · 대학(교원·학생) · 교원·AI 강사 · 도서관·평생학습관 · 공공기관·공무원 · 군 장병 · 중소기업·소상공인 · 시니어</p>
+    </div>
+    <div class="pgwho"><b>교육 대상</b><span>초중고 학생</span><span>대학(교원·학생)</span><span>교원·AI 강사</span><span>도서관·평생학습관</span><span>공공기관·공무원</span><span>군 장병</span><span>중소기업·소상공인</span><span>시니어</span></div>
   </div>
 </section>
 
@@ -1751,6 +1752,43 @@ a:not(.btn):not(.act):focus-visible{border-radius:6px}
 .bkx{grid-template-columns:1fr!important;gap:22px}
 @media(min-width:761px){.bkfeat{grid-template-columns:260px minmax(0,1fr);gap:44px;padding:40px 48px}.bkft h3{font-size:30px}.bkd{max-width:56ch}}
 .bkg{gap:24px 22px}.bkit b{font-size:15.5px;text-wrap:balance}
+
+/* 교육 프로그램 고급화 */
+#programs .pg{gap:22px}
+#programs .pc{position:relative;display:flex;flex-direction:column;padding:30px 28px 26px!important;border-radius:22px;background:linear-gradient(180deg,#fff,#FCFCFE);border:1px solid rgba(12,24,48,.07);box-shadow:0 1px 2px rgba(12,24,48,.04),0 24px 48px -32px rgba(12,24,48,.4);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+#programs .pc::after{content:"";position:absolute;left:28px;right:28px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#C29A3E,#FFD866 50%,rgba(255,216,102,0))}
+@media(hover:hover){#programs .pc:hover{transform:translateY(-6px);border-color:rgba(194,154,62,.45);box-shadow:0 2px 4px rgba(12,24,48,.05),0 34px 60px -30px rgba(12,24,48,.5)}}
+#programs .pc .no{display:grid;place-items:center;width:48px;height:48px;margin-bottom:16px;border-radius:14px;font-size:16px;font-weight:900;letter-spacing:.02em;color:#FFD866;background:linear-gradient(150deg,#1F3570,#0C1830);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 20px -10px rgba(12,24,48,.7)}
+#programs .pc h3{margin:0 0 14px;font-size:21px!important;line-height:1.35;letter-spacing:-.035em;color:#0C1830}
+#programs .pc dl{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;margin:0 0 14px;padding:14px 16px;border-radius:14px;background:#F6F7FB;border:1px solid rgba(12,24,48,.05)}
+#programs .pc dt{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#7A5A14;background:#FBF3DC;border-radius:999px;padding:2px 10px;height:fit-content}
+#programs .pc dd{margin:0;font-size:15px;font-weight:600;color:#1C2A48;line-height:1.55}
+#programs .pc p{margin:0 0 20px;font-size:16px;line-height:1.75;color:#46526B}
+#programs .pc .btn{margin-top:auto;width:100%;justify-content:center}
+.pgh{display:flex;align-items:baseline;gap:12px;margin:52px 0 20px!important;font-size:24px!important;letter-spacing:-.035em;color:#0C1830}
+.pgh span{font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#A7894A}
+#programs .fields{gap:14px!important}
+#programs .fields li{position:relative;padding:22px 22px 20px!important;border-radius:18px;background:#fff;border:1px solid rgba(12,24,48,.08);box-shadow:0 14px 30px -26px rgba(12,24,48,.45);transition:border-color .25s,transform .25s}
+@media(hover:hover){#programs .fields li:hover{border-color:rgba(194,154,62,.5);transform:translateY(-3px)}}
+#programs .fields b{display:flex;align-items:center;gap:10px;font-size:17px;color:#0C1830;letter-spacing:-.03em}
+#programs .fields b span{flex:none;display:grid;place-items:center;min-width:34px;height:26px;padding:0 8px;border-radius:8px;font-size:13px;font-weight:900;color:#0C1830;background:linear-gradient(135deg,#FFE7A0,#E2AD3C)}
+#programs .fields p{margin:10px 0 12px;font-size:15.5px;line-height:1.7;color:#46526B}
+#programs .fields em{font-style:normal;display:inline-block;margin:0 6px 6px 0;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700;color:#1F3570;background:#EEF2FB;border:0}
+.pgflow{margin-top:52px;padding:30px clamp(20px,3vw,36px) 34px;border-radius:24px;color:#fff;background:radial-gradient(600px 220px at 100% 0%,rgba(231,197,105,.15),transparent 60%),linear-gradient(160deg,#10204A,#0A1530);border:1px solid rgba(231,197,105,.28);box-shadow:0 30px 60px -32px rgba(10,21,48,.7)}
+.pgflow .pgh2{margin:0 0 24px!important;color:#fff}.pgflow .pgh2 span{color:#E7C569}
+.pgflow .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:none}
+.pgflow .steps li{position:relative;padding:20px 18px!important;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(231,197,105,.22)!important;box-shadow:none!important}
+.pgflow .steps li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:2px solid #E7C569;border-right:2px solid #E7C569;transform:translateY(-50%) rotate(45deg);z-index:1}
+.pgflow .steps b{display:flex;align-items:center;gap:10px;font-size:17px;color:#fff!important}
+.pgflow .steps b i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:14px;font-weight:900;color:#0C1830;background:linear-gradient(135deg,#FFE7A0,#E2AD3C)}
+.pgflow .steps span{display:block;margin-top:10px;font-size:15px;line-height:1.65;color:#C9D2E6!important}
+.pgflow .steps li:last-child{background:linear-gradient(160deg,rgba(255,216,102,.16),rgba(255,216,102,.04));border-color:rgba(255,216,102,.55)!important}
+.pgwho{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
+.pgwho b{font-size:14px;font-weight:800;letter-spacing:.04em;color:#7A5A14;margin-right:6px}
+.pgwho span{padding:6px 13px;border-radius:999px;background:#fff;border:1px solid rgba(12,24,48,.1);font-size:14.5px;font-weight:600;color:#1C2A48}
+@media(max-width:900px){.pgflow .steps{grid-template-columns:1fr 1fr}.pgflow .steps li::after{display:none}}
+@media(max-width:560px){.pgflow .steps{grid-template-columns:1fr}#programs .pc{padding:24px 20px 22px!important}#programs .pc::after{left:20px;right:20px}.pgh{font-size:21px!important}}
+#programs .pc .no{color:#FFD866!important;background:linear-gradient(150deg,#1F3570,#0C1830)!important;border:0!important;font-size:16px!important}
 </style>
 <script>
 {
@@ -1888,7 +1926,7 @@ $('lic').innerHTML=LIC.map(x=>/^(평생교육사|청소년지도사)/.test(x)?`<
   <div class="bkb"><a class="btn by" href="${esc(F.u)}" target="_blank" rel="noopener">도서 정보 보기 ↗</a><a class="btn bo" href="#contact" data-topic="AI 영상제작 기초부터 실전까지">저서 연계 특강 문의</a></div></div></div>
  <div class="bkshelf"><p class="bksh"><span>Co-authored</span>공저 ${R.length}권</p><div class="bkg">${R.map(b=>`<a class="bkit rv" href="${esc(b.u)}" target="_blank" rel="noopener" aria-label="「${esc(b.t)}」 도서 정보 새 창으로 보기">${cov(b)}<b>「${esc(b.t)}」</b><small>공저 · ${esc(b.y)}</small></a>`).join('')}</div></div></div>`;}
 const PTOPIC=['생성형 AI 활용 업무혁신 (ChatGPT·Gemini·Claude)','AI 영상제작 기초부터 실전까지','SNS 퍼스널브랜딩','바이브코딩 웹앱 · 게임 만들기','AI리터러시지도사 강사양성과정','홍보영상 · 홈페이지 제작 상담'];
-$('pgList').innerHTML=PROGRAMS.map((p,i)=>`<article class="card pc rv"><span class="no">${i+1}</span><h3>${esc(p.n)}</h3><dl><dt>대상</dt><dd>${esc(p.who)}</dd><dt>시간</dt><dd>${esc(p.time)}</dd></dl><p>${esc(p.d).replace(/\n/g,'<br>')}</p><a class="btn by" href="#contact" data-topic="${esc(PTOPIC[i]||'')}">이 과정 문의하기</a></article>`).join('');
+$('pgList').innerHTML=PROGRAMS.map((p,i)=>`<article class="card pc rv"><span class="no">${String(i+1).padStart(2,"0")}</span><h3>${esc(p.n)}</h3><dl><dt>대상</dt><dd>${esc(p.who)}</dd><dt>시간</dt><dd>${esc(p.time)}</dd></dl><p>${esc(p.d).replace(/\n/g,'<br>')}</p><a class="btn by" href="#contact" data-topic="${esc(PTOPIC[i]||'')}">이 과정 문의하기</a></article>`).join('');
 $('fields').innerHTML=FIELDS.map((f,i)=>`<li class="rv"><b><span>${String(i+1).padStart(2,'0')}</span>${esc(f[0])}</b><p>${esc(f[1])}</p>${f[2].split(',').map(t=>`<em>${esc(t)}</em>`).join('')}</li>`).join('');
 $('caseList').innerHTML=CASES.map(c=>`<div class="card rv"><h3>${esc(c.g)}<span>${esc(c.e)}</span></h3><div class="chips">${c.l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
 const galCls=c=>c.includes('학교')?'sch':c.includes('공공')?'pub':'biz';
