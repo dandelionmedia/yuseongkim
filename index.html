@@ -796,10 +796,11 @@ h3{text-wrap:balance}
 </style>
 <section class="band alt" id="faq">
   <div class="wrap">
-    <p class="eb">FAQ</p>
+    <div class="fqHead"><p class="eb">FAQ</p>
     <h2>자주 묻는 질문</h2>
     <p class="lead">강의·제작·스터디를 요청하기 전에 많이 물어보시는 내용입니다. 아래 번호를 누르면 더 많은 질문을 볼 수 있어요.</p>
-    <div class="fq" id="fqList"></div>
+    <div class="fqMore"><p>원하는 답이 없나요?</p><a class="btn by" href="#contact">문의서 보내기</a><button class="btn bo" type="button" data-ai>AI비서에게 묻기</button></div></div>
+    <div class="fqBody"><div class="fq" id="fqList"></div></div>
   </div>
 </section>
 
@@ -1586,6 +1587,35 @@ html.cvoff #overview,html.cvoff #why,html.cvoff #career,html.cvoff #book,html.cv
 .fbrL a:hover{transform:translateY(-2px)}
 .fbrL img{height:34px;width:auto;max-width:150px;object-fit:contain}
 @media(max-width:560px){.fbrL{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%}.fbrL a{height:50px;padding:8px}.fbrL img{height:26px;max-width:100%}}
+.b-writers .blogo img{max-height:54px!important}@media(max-width:680px){.b-writers .blogo img{max-height:50px!important}}
+
+/* 가독성 정리: 한 줄 길이, 작은 글자, 대비 */
+.lead{max-width:66ch}
+.fq details p,.fq p{max-width:72ch}
+.band p:not([class]){max-width:76ch}
+.card p,.bcard p,.ct p,.qf p,.m p{max-width:none}
+#galUpd{color:#4B5670!important;font-weight:600}
+.bmeta span{font-size:12.5px}
+.bcard h3 small{font-size:12.5px}
+.stats .cu,.credL b,.list time{font-variant-numeric:tabular-nums}
+.band h2+.lead{margin-top:14px}
+.band h2{color:#0B1630}
+.lead{color:#3F4A63}
+p,li,dd{text-underline-offset:3px}
+a:not(.btn):not(.act):focus-visible{border-radius:6px}
+@media(max-width:560px){.bmeta span{font-size:12.5px}.lead{font-size:16.5px}}
+
+.fqMore{display:none}
+@media(min-width:1025px){
+ #faq .wrap{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.35fr);column-gap:64px;align-items:start}
+ .fqHead{position:sticky;top:96px}
+ .fqHead .lead{max-width:30ch}
+ .fqMore{display:block;margin-top:26px;padding:20px 22px;border-radius:16px;background:#fff;border:1px solid rgba(12,24,48,.08);box-shadow:0 14px 34px -24px rgba(12,24,48,.35)}
+ .fqMore p{margin:0 0 12px!important;font-weight:800;color:#0C1830}
+ .fqMore .btn{margin:0 8px 8px 0}
+ .fqBody .fq{margin-top:0!important}
+ .fqBody .fqp{max-width:none}
+}
 </style>
 <script>
 {
