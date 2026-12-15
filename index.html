@@ -1524,9 +1524,9 @@ html{scrollbar-color:#C7CDD9 transparent}
 
 /* 성능·부드러운 스크롤 */
 html{-webkit-tap-highlight-color:transparent}
-body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overscroll-behavior-y:none}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overscroll-behavior-y:auto}
 img{max-width:100%;height:auto}
-#overview,#why,#career,#book,#programs,#press,#production,#study,#community,#faq,#channels{content-visibility:auto;contain-intrinsic-size:auto 1200px}
+
 @media (max-width:900px){.hd{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important}.chat,.mnav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @media (hover:none){.card:hover,.credL a:hover,.btn:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -2023,7 +2023,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-topic]');
  const c=a.dataset.topic&&document.querySelector('#qform input[name="교육희망주제"][value="'+a.dataset.topic+'"]');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}
  const r=matchMedia('(prefers-reduced-motion: reduce)').matches;const f=document.querySelector('.fwrap')||document.getElementById('contact');
  f.scrollIntoView({behavior:r?'auto':'smooth',block:'start'});
- const fix=()=>{const hd=document.querySelector('.hd'),hb=hd?hd.getBoundingClientRect().bottom:0,t=f.getBoundingClientRect().top;if(t<hb-4||t>hb+60)f.scrollIntoView({behavior:'auto',block:'start'})};setTimeout(fix,900);setTimeout(fix,1500);
+ const st0=Date.now()+60;const fix=()=>{if(window.__uin>st0)return;const hd=document.querySelector('.hd'),hb=hd?hd.getBoundingClientRect().bottom:0,t=f.getBoundingClientRect().top;if(t<hb-4||t>hb+60)f.scrollIntoView({behavior:'auto',block:'start'})};setTimeout(fix,900);setTimeout(fix,1500);
  setTimeout(()=>{const i=document.querySelector('#qform input[name="기관명"]');if(i)i.focus({preventScroll:true})},r?0:700);
  if(history.replaceState)history.replaceState(null,'','#contact');});
 
@@ -2038,17 +2038,19 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-topic]');
   if(k==='f12'||(c&&k==='u')||(c&&e.shiftKey&&['i','j','c'].includes(k))||(e.metaKey&&e.altKey&&['i','j','c','u'].includes(k))){e.preventDefault();e.stopPropagation()}},true);
  document.addEventListener('dragstart',e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()});}
 
+/* 사용자가 직접 스크롤하면 자동 위치 보정을 멈춤 */
+window.__uin=0;['wheel','touchstart','keydown','mousedown'].forEach(t=>addEventListener(t,()=>{window.__uin=Date.now()},{passive:true,capture:true}));
 /* 페이지 안 이동(메뉴·버튼): 상단 메뉴 높이를 빼고 정확한 위치로, 도착 후 한 번 더 맞춤 */
 {const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const off=()=>{const h=document.querySelector('.hd');return (h?Math.max(0,h.getBoundingClientRect().bottom):0)+10};
  const yOf=t=>Math.max(0,t.getBoundingClientRect().top+scrollY-off());
- window.goTo=(t,smooth=true)=>{document.documentElement.classList.add('cvoff');
+ window.goTo=(t,smooth=true)=>{document.documentElement.classList.add('cvoff');const st=Date.now()+60;
   requestAnimationFrame(()=>{scrollTo({top:yOf(t),behavior:(R||!smooth)?'auto':'smooth'});
-   [450,900,1400,2000].forEach(ms=>setTimeout(()=>{const d=yOf(t)-scrollY;if(Math.abs(d)>3&&!(scrollY+innerHeight>=document.documentElement.scrollHeight-2&&d>0))scrollTo({top:yOf(t),behavior:'auto'})},ms))})};
+   [450,900,1400].forEach(ms=>setTimeout(()=>{if(window.__uin>st)return;const d=yOf(t)-scrollY;if(Math.abs(d)>3&&!(scrollY+innerHeight>=document.documentElement.scrollHeight-2&&d>0))scrollTo({top:yOf(t),behavior:'auto'})},ms))})};
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.dataset.topic)return;
   const id=decodeURIComponent(a.getAttribute('href').slice(1));const t=id&&document.getElementById(id);if(!t)return;
   e.preventDefault();goTo(t);if(history.replaceState)history.replaceState(null,'','#'+id);});
- if(location.hash.length>1){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)setTimeout(()=>goTo(t,false),60)}}
+ if(location.hash.length>1&&!window.__uin){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)setTimeout(()=>{if(!window.__uin)scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-off()),behavior:'auto'})},60)}}
 </script>
 </body>
 </html>
