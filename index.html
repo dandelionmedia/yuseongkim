@@ -1831,6 +1831,59 @@ a:not(.btn):not(.act):focus-visible{border-radius:6px}
 @media(max-width:560px){#cases .cgx{padding:24px 18px 20px!important}.csh{font-size:21px!important}#cases .gal>a{padding:8px 8px 14px}}
 #cases .rl li{grid-template-columns:auto minmax(0,1fr)!important;column-gap:14px}#cases .rl time{white-space:nowrap}
 #cases .cgx h3{font-size:19px!important;white-space:nowrap}@media(max-width:1180px){#cases .cgx h3{white-space:normal}}
+
+/* 언론보도 고급화 */
+#press .pr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px!important;list-style:none;padding:0;margin:30px 0 0}
+#press .pr li{border:0!important;padding:0!important;margin:0!important}
+#press .pr a{position:relative;display:flex!important;flex-direction:column;gap:10px;height:100%;padding:22px 24px 20px!important;border-radius:18px;background:#fff;border:1px solid rgba(12,24,48,.07);box-shadow:0 16px 36px -28px rgba(12,24,48,.45);text-decoration:none;transition:transform .3s,box-shadow .3s,border-color .3s}
+#press .pr a::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#FFD866,#C29A3E)}
+@media(hover:hover){#press .pr a:hover{transform:translateY(-4px);border-color:rgba(194,154,62,.45);box-shadow:0 28px 50px -30px rgba(12,24,48,.5)}#press .pr a:hover .prgo{color:#0C1830;gap:8px}}
+.prtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prtop em{font-style:normal;font-size:13.5px;font-weight:800;color:#7A5A14;background:#F6F1E3;border-radius:999px;padding:4px 12px}
+.prtop time{font-size:13.5px;font-weight:700;color:#8A93A8;font-variant-numeric:tabular-nums;white-space:nowrap}
+#press .pr b{display:block;font-size:17px!important;font-weight:700;line-height:1.55;color:#0C1830;letter-spacing:-.025em}
+.prgo{margin-top:auto;display:inline-flex;gap:4px;font-size:14px;font-weight:800;color:#A7894A;transition:color .2s,gap .2s}
+@media(max-width:760px){#press .pr{grid-template-columns:1fr}}
+/* 민들레미디어 제작 고급화 */
+#production .prf{list-style:none;margin:28px 0 0!important;padding:0!important;position:relative}
+#production .prf li{position:relative;display:grid!important;grid-template-columns:76px 1fr;gap:14px;padding:0 0 20px 26px!important;border:0!important;font-size:16.5px;line-height:1.7;color:#3E4A63}
+#production .prf li::before{content:"";position:absolute;left:5px;top:14px;bottom:-4px;width:2px;background:linear-gradient(180deg,rgba(194,154,62,.55),rgba(194,154,62,.12))}
+#production .prf li:last-child::before{display:none}
+#production .prf li::after{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid #C29A3E;box-sizing:border-box}
+#production .prf li:last-child::after{background:linear-gradient(135deg,#FFD866,#C29A3E);border-color:#FFE7A0;box-shadow:0 0 0 4px rgba(231,197,105,.25)}
+#production .prf time{display:inline-block;height:fit-content;font-size:14px;font-weight:800;color:#7A5A14;background:#F6F1E3;border-radius:8px;padding:2px 10px;text-align:center;white-space:nowrap}
+#production .svc{gap:16px!important}
+#production .svc .card{position:relative;overflow:hidden;padding:24px 26px!important;border-radius:20px;background:linear-gradient(180deg,#fff,#FCFCFE);border:1px solid rgba(12,24,48,.07);box-shadow:0 1px 2px rgba(12,24,48,.04),0 20px 40px -30px rgba(12,24,48,.45);transition:transform .3s,box-shadow .3s,border-color .3s}
+#production .svc .card::after{content:"";position:absolute;left:0;top:20px;bottom:20px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#FFD866,#C29A3E)}
+@media(hover:hover){#production .svc .card:hover{transform:translateX(4px);border-color:rgba(194,154,62,.45);box-shadow:0 28px 50px -30px rgba(12,24,48,.5)}#production .svc .card:hover em{background:#0C1830;color:#FFD866!important}}
+#production .svc i{color:#fff!important;background:linear-gradient(150deg,#1F3570,#0C1830)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 20px -10px rgba(12,24,48,.7)!important}
+#production .svc b{font-size:18px!important;color:#0C1830;letter-spacing:-.03em}
+#production .svc span{font-size:15px!important;color:#46526B!important;line-height:1.6}
+#production .svc em{font-style:normal;flex:none;padding:7px 14px;border-radius:999px;background:#F6F1E3;border:1px solid rgba(194,154,62,.35);color:#7A5A14!important;font-size:14px;font-weight:800;transition:background .25s,color .25s}
+/* 토요AI스터디 고급화 */
+#study .when{display:inline-flex!important;align-items:center;gap:12px;padding:12px 20px!important;border-radius:14px!important;background:linear-gradient(160deg,#10204A,#0A1530)!important;border:1px solid rgba(231,197,105,.45)!important;box-shadow:0 14px 30px -18px rgba(10,21,48,.8)}
+#study .when b{color:#FFD866!important}
+#study ol li:not([style]){position:relative;padding:20px 22px!important;border-radius:18px!important;background:#fff!important;border:1px solid rgba(12,24,48,.07)!important;box-shadow:0 16px 34px -28px rgba(12,24,48,.45)!important}
+#study ol li i{font-style:normal;display:grid!important;place-items:center;width:46px;height:46px;border-radius:14px!important;font-size:15px!important;font-weight:900!important;color:#FFD866!important;background:linear-gradient(150deg,#1F3570,#0C1830)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 20px -10px rgba(12,24,48,.7)!important}
+#study ol li b{font-size:17.5px;color:#0C1830;letter-spacing:-.03em}
+#study ol li[style]{border-radius:18px!important;background:radial-gradient(500px 200px at 100% 0%,rgba(231,197,105,.18),transparent 60%),linear-gradient(160deg,#10204A,#0A1530)!important;border:1px solid rgba(231,197,105,.35)!important;padding:22px 24px!important;box-shadow:0 24px 46px -28px rgba(10,21,48,.7)!important}
+#study .tp .card{position:relative;overflow:hidden;padding:28px 28px 22px!important;border-radius:22px;background:#fff;border:1px solid rgba(12,24,48,.07);box-shadow:0 24px 48px -32px rgba(12,24,48,.4)}
+#study .tp .card::after{content:"";position:absolute;left:28px;right:28px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#C29A3E,#FFD866 50%,rgba(255,216,102,0))}
+#study .tp h3{display:flex;align-items:baseline;gap:10px;padding-bottom:14px;margin:0 0 6px!important;border-bottom:1px solid rgba(12,24,48,.08);font-size:20px!important;color:#0C1830}
+#study .tp h3::after{content:"Research";font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#A7894A}
+#study .tpl li{grid-template-columns:auto 1fr!important;column-gap:14px;padding:12px 0!important;border-top:1px dashed rgba(12,24,48,.12)!important;font-size:16px;color:#1C2A48}
+#study .tpl li:first-child{border-top:0!important}
+#study .tpl time{display:inline-block;height:fit-content;padding:2px 9px;border-radius:8px;background:#F6F1E3;color:#7A5A14!important;font-size:13.5px}
+#study .tpl li.now{background:linear-gradient(90deg,rgba(255,231,160,.35),rgba(255,231,160,0));border-radius:10px;padding-left:8px!important}
+#study .tpl li.now b{background:linear-gradient(135deg,#FFE7A0,#E2AD3C)!important;color:#0C1830!important;border-radius:6px;padding:1px 7px;font-weight:900}
+#study .rvw{gap:14px}
+#study .rvw blockquote{position:relative;padding:26px 24px 20px 26px!important;border-radius:20px!important;background:#fff!important;border:1px solid rgba(12,24,48,.07)!important;border-left:1px solid rgba(12,24,48,.07)!important;box-shadow:0 18px 38px -28px rgba(12,24,48,.45)!important;font-size:17.5px!important;line-height:1.6;color:#0C1830}
+#study .rvw blockquote::before{content:"“";position:absolute;right:18px;top:-6px;font-size:84px;line-height:1;font-family:Georgia,serif;font-weight:700;background:linear-gradient(180deg,rgba(194,154,62,.45),rgba(194,154,62,0));-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+#study .rvw cite{display:flex!important;align-items:center;gap:8px;margin-top:12px!important;font-size:14px!important;font-weight:700!important;color:#7A5A14!important}
+#study .rvw cite::before{content:"";width:18px;height:2px;background:#C29A3E}
+#study .rvw blockquote:last-child{background:linear-gradient(160deg,#10204A,#0A1530)!important;color:#fff;border-color:rgba(231,197,105,.35)!important}
+#study .rvw blockquote:last-child cite{color:#E7C569!important}
+#study .rvw blockquote{padding-right:64px!important}#study .rvw blockquote::before{font-size:72px;top:-2px}
 </style>
 <script>
 {
@@ -1983,7 +2036,7 @@ const setGal=d=>{GAL=(d&&d.items)||[];$('galUpd').textContent=d&&d.updated?`유�
 setGal(GALLERY_FALLBACK);
 $('galMore').addEventListener('click',()=>{galShown+=8;drawGal()});
 fetch('data/gallery.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.items&&d.items.length)setGal(d)}).catch(()=>{});
-$('prList').innerHTML=PRESS.map(p=>{const m=p[1].match(/^\[([^\]]+)\]\s*(.*)$/);return `<li><a href="${esc(p[2])}" target="_blank" rel="noopener"><time>${esc(p[0].replace(/-/g,'.'))}</time><b>${m?`<em>${esc(m[1])}</em> `:''}${esc(m?m[2]:p[1])}</b></a></li>`}).join('');
+$('prList').innerHTML=PRESS.map(p=>{const m=p[1].match(/^\[([^\]]+)\]\s*(.*)$/);return `<li class="rv"><a href="${esc(p[2])}" target="_blank" rel="noopener"><div class="prtop"><em>${esc(m?m[1]:'보도자료')}</em><time>${esc(p[0].replace(/-/g,'.'))}</time></div><b>${esc(m?m[2]:p[1])}</b><span class="prgo">기사 보기 ↗</span></a></li>`}).join('');
 {const FP=7,pages=Math.ceil(FAQ.length/FP);let fp=0;const box=$('fqList');
  box.insertAdjacentHTML('afterend','<nav class="fqp" id="fqPager" aria-label="자주 묻는 질문 페이지"></nav>');const pg=$('fqPager');
  const draw=(first)=>{box.innerHTML=FAQ.slice(fp*FP,fp*FP+FP).map((f,i)=>`<details${i===0?' open':''}><summary><span class="fqn">Q${fp*FP+i+1}</span>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
