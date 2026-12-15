@@ -1647,6 +1647,27 @@ a:not(.btn):not(.act):focus-visible{border-radius:6px}
  .xhead{margin-bottom:22px}
 }
 @media(max-width:860px){.xn{width:44px;height:44px;font-size:14px;box-shadow:0 0 0 5px #0E1C42}.xsteps li{padding:6px 0;gap:14px}.xsteps::before{left:21px;top:24px;bottom:24px}.xsteps li:last-child .xn{width:48px;height:48px;margin:0 -2px;box-shadow:0 0 0 5px #0E1C42,0 0 0 8px rgba(231,197,105,.35),0 12px 24px -8px rgba(226,173,60,.6)}.xsteps b{font-size:17.5px}}
+
+/* 한눈에 보기: 고급 카드 */
+#overview .ov{counter-reset:ovc;gap:22px}
+#overview .ov .card{position:relative;overflow:hidden;padding:30px 30px 26px!important;gap:0!important;border-radius:22px;background:linear-gradient(180deg,#fff 0%,#FCFCFE 100%);border:1px solid rgba(12,24,48,.07);
+ box-shadow:0 1px 2px rgba(12,24,48,.04),0 24px 48px -32px rgba(12,24,48,.4);transition:transform .3s,box-shadow .3s,border-color .3s}
+#overview .ov .card::before{counter-increment:ovc;content:"0" counter(ovc);position:absolute;right:22px;top:14px;font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1;
+ background:linear-gradient(180deg,rgba(194,154,62,.22),rgba(194,154,62,0));-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+#overview .ov .card::after{content:"";position:absolute;left:30px;right:30px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#C29A3E,#FFD866 50%,rgba(255,216,102,0));opacity:.85}
+@media(hover:hover){#overview .ov .card:hover{transform:translateY(-6px);border-color:rgba(194,154,62,.45);box-shadow:0 2px 4px rgba(12,24,48,.05),0 34px 60px -30px rgba(12,24,48,.5)}}
+#overview .ov h3{padding-bottom:18px;margin-bottom:18px!important;border-bottom:1px solid rgba(12,24,48,.08);font-size:22px!important;gap:14px!important}
+#overview .ov h3 small{font-family:inherit;font-size:12.5px!important;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#A7894A!important;margin-top:3px}
+#overview .ov .ic{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(150deg,#1F3570,#0C1830);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 20px -10px rgba(12,24,48,.7)}
+#overview .ov .ic svg{width:24px;height:24px;fill:none;stroke:#FFD866;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#overview .ov ul{list-style:none;padding-left:0!important;margin:0 0 20px!important;display:grid;gap:9px}
+#overview .ov li{position:relative;margin:0!important;padding-left:20px;font-size:16.5px;line-height:1.6;color:#46526B}
+#overview .ov li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;transform:rotate(45deg);border-radius:1.5px;background:linear-gradient(135deg,#FFD866,#C29A3E)}
+#overview .ov li b{color:#0C1830;font-weight:800}
+#overview .ov .more{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;background:#F6F3EA;border:1px solid rgba(194,154,62,.35);color:#7A5A14!important;font-size:15px;font-weight:800;transition:background .25s,color .25s,gap .25s}
+@media(hover:hover){#overview .ov .card:hover .more{background:#0C1830;border-color:#0C1830;color:#FFD866!important;gap:12px}}
+@media(max-width:560px){#overview .ov .card{padding:24px 20px 22px!important}#overview .ov .card::before{font-size:52px;right:16px}#overview .ov .card::after{left:20px;right:20px}#overview .ov h3{font-size:20px!important}}
+#overview .ov .card::before{top:auto!important;bottom:16px;right:24px;font-size:56px}@media(max-width:560px){#overview .ov .card::before{font-size:46px;bottom:14px;right:18px}}
 </style>
 <script>
 {
