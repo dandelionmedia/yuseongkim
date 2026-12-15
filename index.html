@@ -2200,7 +2200,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')chat.classList.remov
   ok.textContent=done?'복사했습니다. 공문·홍보물에 붙여 쓰세요.':'복사가 막혀 있어요. 소개문을 길게 눌러 직접 복사해 주세요.';ok.classList.add('on');setTimeout(()=>ok.classList.remove('on'),3500)});}
 
 /* 문의서 공통 메일 전송 (FormSubmit) */
-async function sendMail(to,data){data._url=location.href.split('#')[0];
+async function sendMail(to,data){data._url=location.href.split('#')[0];if(!data._cc)data._cc='kyseong3@gmail.com';/* 확인용 사본: Gmail */
  const ctl=typeof AbortController!=='undefined'?new AbortController():null;const t=ctl&&setTimeout(()=>ctl.abort(),60000);
  try{const go=()=>fetch('https://formsubmit.co/ajax/'+to,{method:'POST',mode:'cors',referrerPolicy:'no-referrer-when-downgrade',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined});
   let r=await go();if(r.status>=500||r.status===429){await new Promise(z=>setTimeout(z,1500));r=await go()}
