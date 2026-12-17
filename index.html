@@ -19,7 +19,11 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
-<link rel="icon" href="img/logo.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://formsubmit.co" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -941,7 +945,7 @@ h3{text-wrap:balance}
       <p><b>민들레미디어</b> · 대표 김유성 · 사업자등록번호 691-02-00760</p>
       <p>통신판매업신고 제 2018-수원영통-0484호</p>
       <p>경기도 용인시 수지구 광교중앙로 338, 광교우미뉴브 A동 511호</p>
-      <p>마지막 업데이트 2026.12.15</p>
+      <p>마지막 업데이트 2026.12.17</p>
       <p>© 2026 AI콘텐츠마케팅연구소 유쌤클래스 · 민들레미디어. All rights reserved.</p>
     </div>
   </div>
@@ -2008,19 +2012,18 @@ a:not(.btn):not(.act):focus-visible{border-radius:6px}
 /* ===== 내용 수정은 이 부분에서 ===== */
 const EMAIL='kyseong3@naver.com', TEL='010-2781-9669';
 const RECENT=[ // 최신 항목이 맨 위
-  {d:'2026.12.14',t:'강의',x:'시흥ABC행복타운 강사양성과정 「AI활용 강의계획서 시안제작」 시작 (12.14~16, 3차시)'},
+  {d:'2026.12.16',t:'강의',x:'고양시 마두도서관 「AI랑 친해지는 네 번의 오후」 3차시 · AI 이미지·콘텐츠 생성'},
+  {d:'2026.12.16',t:'강의',x:'시흥ABC행복타운 강사양성과정 「AI활용 강의계획서 시안제작」 3차시 과정 마무리 (12.14~16)'},
+  {d:'2026.12',t:'출판',x:'출판사 「작가의 창」 홈페이지 제작 · 브랜드 로고 교육생 투표 진행'},
   {d:'2026.12.10',t:'강의',x:'고양시 마두도서관 「AI랑 친해지는 네 번의 오후」 1·2차시 · AI 기초·챗GPT, AI 글쓰기·요약'},
-  {d:'2026.12',t:'자격',x:'청소년지도사 2급 자격 취득'},
-  {d:'2026.12.04',t:'강의',x:'대전 모두사랑장애인야간학교 AI 디지털교육 3차시 · 학교를 주제로 시를 짓고 시화 만들기'},
-  {d:'2026.12.04',t:'강의',x:'일산국제컨벤션고 패션스타일과 2·3학년 AI 퍼스널 브랜딩 · vStory AI 자기소개 숏폼'}
+  {d:'2026.12',t:'자격',x:'청소년지도사 2급 자격 취득'}
 ];
 const WEEK=[
-  {d:'12.14 (월)~16 (수)',x:'시흥ABC행복타운 강사양성과정 「AI활용 강의계획서 시안제작」 10:00–12:00'},
-  {d:'12.16 (수)·17 (목)',x:'고양시 마두도서관 「AI랑 친해지는 네 번의 오후」 3·4차시 15:00–17:00 · AI 이미지·콘텐츠, AI 업무효율'},
+  {d:'12.17 (목)',x:'고양시 마두도서관 「AI랑 친해지는 네 번의 오후」 4차시(마지막) 15:00–17:00 · AI 업무효율·생활꿀팁'},
   {d:'12.19 (토)',x:'안양시평촌청소년문화의집 AI 숏폼 만들기 · 2027 자치조직 홍보영상 제작'},
   {d:'12.19 (토)',x:'유쌤토요AI스터디 20:00–22:00 · 12월 주제 클로드코드'}
 ];
-const UPCOMING='다가오는 일정 · 12.21 (월) 포항 파랑뜰 시민대학 「AI로 만드는 인생 프로필 사진」 · 12.22 (화) 경상국립대 젠스파크 3시간 강의 · 12.26 (토) 토요AI스터디 · 12.27~31 실행독서챌린지 1월 회비 결제 · 12.28 (월)~29 (화) 남양주 평내초 방송부 AI 영상제작·방송실습';
+const UPCOMING='다가오는 일정 · 12.21 (월) 포항 파랑뜰 시민대학 「AI로 만드는 인생 프로필 사진」 · 12.22 (화) 경상국립대 젠스파크 3시간 강의 · 12.26 (토) 토요AI스터디 · 12.27~31 실행독서챌린지 1월 회비 결제 · 12.28 (월)~29 (화) 남양주 평내초 방송부 AI 영상제작·방송실습 · 2027.1.18~22 충북테크노파크 스마트제조혁신센터 청소년 AI 미디어·창작 5일 과정(예정)';
 const LIC=['평생교육사 2급','청소년지도사 2급','챗GPT 인공지능지도사 1급','생성형AI교육지도사','AI리터러시지도사','디지털튜터 1급','e러닝지도사 2급','SNS마케터 1급','미디어교육지도사 1급','1인미디어콘텐츠창작자 1급','출판지도사','인터넷정보검색사 2급','자기주도학습지도사 2급','방과후지도사 1급','스크래치코딩지도사 1급','독서지도사 1급','GTQ 1급','스피치지도사 1급','청소년심리상담사 1급'];
 const BOOKS=[
   {t:'AI 영상제작의 기초부터 실전까지',u:'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013949126',y:'2026',c:'img/book6.jpg',f:1},
