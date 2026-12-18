@@ -1,8 +1,16 @@
 {
  "source": "https://www.yussamclass.com/130",
- "updated": "2026-12-17T09:55+09:00",
+ "updated": "2026-12-18T11:31+09:00",
  "note": "최신 글이 맨 위. img=사이트에 저장한 썸네일, thumb=공식 사이트 썸네일 원본 주소(og:image). 둘 다 없으면 디자인 카드로 표시합니다.",
  "items": [
+  {
+   "cat": "정부/공공기관/단체 교육",
+   "title": "고양시 마두도서관 AI 교육 1차시｜AI의 기초와 챗GPT 활용, 김유성 강사의 성인 대상 생성형 AI 교육",
+   "date": "2026-12-18",
+   "url": "https://www.yussamclass.com/130/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=177084505&t=board",
+   "img": "img/t/177084505.jpg",
+   "thumb": "https://cdn.imweb.me/thumbnail/20261218/a5a64f15c8d40.png"
+  },
   {
    "cat": "교육기관/학교 교육",
    "title": "중앙대학교 보건교사 직무연수 10기｜AI를 활용한 교육매체 제작 김유성 강사",
