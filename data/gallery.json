@@ -1,8 +1,32 @@
 {
  "source": "https://www.yussamclass.com/130",
- "updated": "2026-12-18T11:31+09:00",
+ "updated": "2026-12-20T19:35+09:00",
  "note": "최신 글이 맨 위. img=사이트에 저장한 썸네일, thumb=공식 사이트 썸네일 원본 주소(og:image). 둘 다 없으면 디자인 카드로 표시합니다.",
  "items": [
+  {
+   "cat": "정부/공공기관/단체 교육",
+   "title": "시흥AI교육, 시흥시 강사역량강화교육 1일 차｜생성형 AI 4종 비교로 강의기획서 초안 만들기",
+   "date": "2026-12-20",
+   "url": "https://www.yussamclass.com/130/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=177128901&t=board",
+   "img": "img/t/177128901.jpg",
+   "thumb": "https://cdn.imweb.me/thumbnail/20261220/72531b3cc7050.png"
+  },
+  {
+   "cat": "교육기관/학교 교육",
+   "title": "대전AI교육, 모두사랑장애인야간학교 AI 디지털교육 4차시 | vStory AI로 만드는 나의 꿈 영상",
+   "date": "2026-12-20",
+   "url": "https://www.yussamclass.com/130/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=177128479&t=board",
+   "img": "img/t/177128479.jpg",
+   "thumb": "https://cdn.imweb.me/thumbnail/20261220/3500f179d2524.png"
+  },
+  {
+   "cat": "정부/공공기관/단체 교육",
+   "title": "고양시 마두도서관 AI 교육 2차시｜챗GPT로 글쓰기와 요약하기, 김유성 강사의 성인 대상 생성형 AI 교육",
+   "date": "2026-12-20",
+   "url": "https://www.yussamclass.com/130/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=177128156&t=board",
+   "img": "img/t/177128156.jpg",
+   "thumb": "https://cdn.imweb.me/thumbnail/20261220/3f5e2cd0990a0.png"
+  },
   {
    "cat": "정부/공공기관/단체 교육",
    "title": "고양시 마두도서관 AI 교육 1차시｜AI의 기초와 챗GPT 활용, 김유성 강사의 성인 대상 생성형 AI 교육",
