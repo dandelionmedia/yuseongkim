@@ -1,8 +1,56 @@
 {
  "source": "https://www.yussamclass.com/130",
- "updated": "2026-12-20T19:35+09:00",
+ "updated": "2026-12-23T08:55+09:00",
  "note": "최신 글이 맨 위. img=사이트에 저장한 썸네일, thumb=공식 사이트 썸네일 원본 주소(og:image). 둘 다 없으면 디자인 카드로 표시합니다.",
  "items": [
+  {
+   "cat": "토요AI정기스터디(온라인)",
+   "title": "클로드 코드 제대로 시작하기 1주차, 바이브 코딩으로 첫 서비스를 만드는 유쌤토요AI정기스터디",
+   "date": "2026-12-23",
+   "url": "https://www.yussamclass.com/130/?idx=177179586&bmode=view",
+   "img": "img/t/177179586.jpg",
+   "thumb": "https://cdn.imweb.me/thumbnail/20261223/fdd80f16a04f6.png"
+  },
+  {
+   "cat": "교육기관/학교 교육",
+   "title": "대전AI교육, 모두사랑장애인야간학교 AI 디지털교육 5차시, Gemini로 만드는 나의 노래 가사와 작품 발표회",
+   "date": "2026-12-23",
+   "url": "https://www.yussamclass.com/130/?idx=177179378&bmode=view",
+   "img": "img/t/177179378.jpg",
+   "thumb": ""
+  },
+  {
+   "cat": "정부/공공기관/단체 교육",
+   "title": "고양시 마두도서관 AI 교육 4차시, 챗GPT와 제미나이로 업무 효율 높이기와 생활 꿀팁",
+   "date": "2026-12-22",
+   "url": "https://www.yussamclass.com/130/?idx=177174231&bmode=view",
+   "img": "img/t/177174231.jpg",
+   "thumb": "https://cdn.imweb.me/thumbnail/20261222/147b6a66d2b37.png"
+  },
+  {
+   "cat": "정부/공공기관/단체 교육",
+   "title": "고양시 마두도서관 AI 교육 3차시, 챗GPT·제미나이로 포스터·카드뉴스·숏폼 영상 만들기",
+   "date": "2026-12-22",
+   "url": "https://www.yussamclass.com/130/?idx=177173963&bmode=view",
+   "img": "img/t/177173963.jpg",
+   "thumb": "https://cdn.imweb.me/thumbnail/20261222/949b269b1eba5.png"
+  },
+  {
+   "cat": "정부/공공기관/단체 교육",
+   "title": "시흥시 강사역량강화교육 3차시, AI 강의교안 자동 제작과 반자동 제작 비교하기",
+   "date": "2026-12-22",
+   "url": "https://www.yussamclass.com/130/?idx=177172052&bmode=view",
+   "img": "img/t/177172052.jpg",
+   "thumb": "https://cdn.imweb.me/thumbnail/20261222/053d2abd86394.png"
+  },
+  {
+   "cat": "정부/공공기관/단체 교육",
+   "title": "시흥시 강사역량강화교육 2차시, AI로 슬라이드 교안을 만드는 4단계",
+   "date": "2026-12-22",
+   "url": "https://www.yussamclass.com/130/?idx=177171750&bmode=view",
+   "img": "img/t/177171750.jpg",
+   "thumb": "https://cdn.imweb.me/thumbnail/20261222/5321230bc3043.png"
+  },
   {
    "cat": "정부/공공기관/단체 교육",
    "title": "시흥AI교육, 시흥시 강사역량강화교육 1일 차｜생성형 AI 4종 비교로 강의기획서 초안 만들기",
