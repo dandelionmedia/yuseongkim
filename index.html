@@ -2113,6 +2113,13 @@ a:not(.btn):not(.act):focus-visible{border-radius:6px}
   .kakao-float{flex-direction:column;font-size:19px}
   .kakao-float .kk-m{display:block;font-size:10.5px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:3px}
 }
+
+/* 모바일: AI 버튼 안 글자를 'AI비서'로 (글자 설명이 숨는 좁은 화면) */
+@media(max-width:420px){
+  .fab{padding:0 5px!important;width:54px;justify-content:center}
+  .fab i{font-size:0!important;width:44px!important;height:44px!important;display:flex!important;align-items:center;justify-content:center}
+  .fab i::before{content:'AI비서';display:block;font-size:12px;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+}
 </style>
 <script>
 {
@@ -2603,6 +2610,8 @@ document.querySelectorAll('#namecard a[download]').forEach(a=>a.addEventListener
   if(on(f)){b=f.getBoundingClientRect().height+parseFloat(getComputedStyle(f).bottom)+g}
   k.style.bottom=b+'px';k.classList.toggle('off',!!(c&&c.classList.contains('open')))};
  const mo=new MutationObserver(upd);[f,t,c].forEach(e=>e&&mo.observe(e,{attributes:true,attributeFilter:['class']}));addEventListener('resize',upd);upd();})();
+
+{const f=document.querySelector('.fab');f&&!f.getAttribute('aria-label')&&f.setAttribute('aria-label','AI비서에게 묻기');}
 </script>
 </body>
 </html>
