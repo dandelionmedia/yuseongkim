@@ -1002,7 +1002,7 @@ h3{text-wrap:balance}
 <a href="https://pf.kakao.com/_uwyxod/chat"
    target="_blank" rel="noopener"
    class="kakao-float" aria-label="카카오톡으로 강의 상담하기">
-  <i class="kk-ic" aria-hidden="true">💬</i><span class="kk-tx">카카오톡 강의 상담</span>
+  <i class="kk-ic" aria-hidden="true">💬</i><span class="kk-tx">카카오톡 강의 상담</span><span class="kk-m" aria-hidden="true">카톡상담</span>
 </a>
 <button class="totop" type="button" id="toTop" aria-label="맨 위로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg><span>TOP</span></button>
 <button class="fab" type="button" data-ai aria-controls="chat"><i>AI</i><span>AI비서에게 묻기</span></button>
@@ -2105,6 +2105,13 @@ a:not(.btn):not(.act):focus-visible{border-radius:6px}
 @media(max-width:600px){
   .kakao-float{width:54px;height:54px;padding:0;justify-content:center;gap:0;border-radius:50%;font-size:24px;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
   .kakao-float .kk-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+
+/* 모바일: 동그란 버튼 안에 '카톡상담' 글자 */
+.kakao-float .kk-m{display:none}
+@media(max-width:600px){
+  .kakao-float{flex-direction:column;font-size:19px}
+  .kakao-float .kk-m{display:block;font-size:10.5px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:3px}
 }
 </style>
 <script>
