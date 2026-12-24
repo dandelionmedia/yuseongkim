@@ -998,6 +998,12 @@ h3{text-wrap:balance}
 .qs button:hover{background:var(--navy);color:#fff}
 @media(max-width:420px){.fab span{display:none}.fab{padding:0 7px}}
 </style>
+<!-- 카카오톡 상담 버튼 -->
+<a href="https://pf.kakao.com/_uwyxod/chat"
+   target="_blank" rel="noopener"
+   class="kakao-float" aria-label="카카오톡으로 강의 상담하기">
+  💬 카카오톡 강의 상담
+</a>
 <button class="totop" type="button" id="toTop" aria-label="맨 위로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg><span>TOP</span></button>
 <button class="fab" type="button" data-ai aria-controls="chat"><i>AI</i><span>AI비서에게 묻기</span></button>
 <div class="chat" id="chat" role="dialog" aria-label="유쌤 AI비서">
@@ -2076,6 +2082,23 @@ a:not(.btn):not(.act):focus-visible{border-radius:6px}
 @media(max-width:760px){.ncg{grid-template-columns:1fr;gap:28px}}
 .pic img{object-position:50% 12%!important;background:#3a0f14!important}
 .pic::before{background:#3a0f14!important}
+
+/* 카카오톡 강의 상담 버튼: AI비서 버튼 바로 위 */
+.kakao-float{
+  position:fixed; right:18px; bottom:146px; z-index:60;
+  display:inline-flex; align-items:center; gap:6px; height:54px;
+  padding:0 22px; border-radius:999px;
+  background:#FEE500; color:#191919;
+  font-size:16px; font-weight:700; text-decoration:none; white-space:nowrap;
+  box-shadow:0 4px 14px rgba(0,0,0,.2);
+  transition:transform .2s, box-shadow .2s;
+}
+.kakao-float:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.kakao-float:focus-visible{outline:3px solid #191919;outline-offset:3px}
+@media(max-width:600px){.kakao-float{right:14px;bottom:140px;height:50px;padding:0 18px;font-size:15px}}
+
+.kakao-float{transition:bottom .25s, transform .2s, box-shadow .2s, opacity .25s}
+.kakao-float.off{opacity:0;pointer-events:none;transform:translateY(14px)}
 </style>
 <script>
 {
@@ -2557,6 +2580,15 @@ box.addEventListener('click',e=>{if(e.target!==im)close()});document.addEventLis
 /* 명함 다운로드: 모든 브라우저에서 저장되도록 blob 방식 + 실패 시 새 창 */
 document.querySelectorAll('#namecard a[download]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const u=a.getAttribute('href'),n=a.getAttribute('download');
  fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const o=URL.createObjectURL(b),t=document.createElement('a');t.href=o;t.download=n;document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(o),4000)}).catch(()=>{window.open(u,'_blank','noopener')})}));
+
+/* 카카오톡 상담 버튼: AI비서·TOP 버튼이 보일 때 그 위에 자리 잡기 */
+(function kakaoPos(){const k=document.querySelector('.kakao-float'),f=document.querySelector('.fab'),t=document.getElementById('toTop'),c=document.getElementById('chat');if(!k)return;
+ const on=e=>e&&!e.classList.contains('away')&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';
+ const upd=()=>{const m=innerWidth<=600;let b=m?14:16;const g=10;
+  if(on(t)){b=t.getBoundingClientRect().height+parseFloat(getComputedStyle(t).bottom)+g}
+  if(on(f)){b=f.getBoundingClientRect().height+parseFloat(getComputedStyle(f).bottom)+g}
+  k.style.bottom=b+'px';k.classList.toggle('off',!!(c&&c.classList.contains('open')))};
+ const mo=new MutationObserver(upd);[f,t,c].forEach(e=>e&&mo.observe(e,{attributes:true,attributeFilter:['class']}));addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
